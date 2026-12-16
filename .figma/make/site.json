@@ -1,0 +1,22 @@
+{
+  "title": "Hotel Management Software in India | Asthastay PMS",
+  "description": "Asthastay is cloud hotel management software in India with hotel PMS, OTA channel manager, reservations, GST billing and housekeeping. Book a free demo.",
+  "language": "en-IN",
+  "robots": {
+    "index": true
+  },
+  "openGraph": {
+    "title": "Hotel Management Software in India | Asthastay PMS",
+    "description": "Manage hotel reservations, front desk, GST billing, housekeeping and OTA channels with Asthastay Cloud PMS.",
+    "image": "/images/hero-reception.png"
+  },
+  "twitter": {
+    "card": "summary_large_image",
+    "title": "Hotel Management Software in India | Asthastay",
+    "description": "All-in-one cloud hotel PMS for Indian hotels, resorts and homestays. Book a free demo."
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
