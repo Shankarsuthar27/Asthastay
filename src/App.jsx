@@ -372,20 +372,20 @@ function Header({ currentPath, navigate }) {
   return <header className={`header_sec ${!isMobile && desktopAtTop ? 'desktop-at-top' : ''} ${isMobile && navHidden ? 'is-hidden' : ''}`} ref={header} aria-label="Site navigation" onKeyDown={onEscape} onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) closeMenus()
   }}>
-    <div className="border-b border-current/15 pb-1.5 mb-2">
-      <div className="header-container flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
-        <a href="mailto:info@asthasoftindia.com" className="inline-flex items-center gap-1.5 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 hover:underline">
-          <Mail size={13} aria-hidden="true" />
-          <span>info@asthasoftindia.com</span>
+    <div className="border-b border-current/15 pb-1 mb-1.5 sm:pb-1.5 sm:mb-2">
+      <div className="header-container flex items-center justify-between gap-2 text-[11px] sm:text-xs">
+        <a href="mailto:info@asthasoftindia.com" className="inline-flex min-w-0 items-center gap-1.5 truncate opacity-90 transition-opacity hover:opacity-100 hover:underline">
+          <Mail size={12} className="shrink-0 sm:size-[13px]" aria-hidden="true" />
+          <span className="truncate">info@asthasoftindia.com</span>
         </a>
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-          <a href="tel:+917023318111" className="inline-flex items-center gap-1.5 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 hover:underline">
-            <Phone size={13} aria-hidden="true" />
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <a href="tel:+917023318111" className="inline-flex items-center gap-1 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 hover:underline sm:gap-1.5">
+            <Phone size={12} className="shrink-0 sm:size-[13px]" aria-hidden="true" />
             <span>+91 70233 18111</span>
           </a>
-          <span aria-hidden="true" className="opacity-40">|</span>
-          <a href="tel:+919664471637" className="inline-flex items-center gap-1.5 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 hover:underline">
-            <Phone size={13} aria-hidden="true" />
+          <span aria-hidden="true" className="hidden opacity-40 sm:inline">|</span>
+          <a href="tel:+919664471637" className="hidden items-center gap-1.5 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 hover:underline sm:inline-flex">
+            <Phone size={13} className="shrink-0" aria-hidden="true" />
             <span>+91 96644 71637</span>
           </a>
         </div>
@@ -485,8 +485,8 @@ function FeatureCard({ feature, activeFeature, setActiveFeature, index, navigate
 const slides = [
   {
     id: 1,
-    image: 'hero-reception.png',
-    alt: 'Hotel front desk reception using Asthastay cloud hotel management software',
+    image: 'hero-reception-main.jpg',
+    alt: 'Hotel front desk reception welcoming a guest using Asthastay cloud hotel management software',
     eyebrow: 'CLOUD HOTEL PMS · BUILT FOR INDIA',
     headlineLines: ['All-in-One Hotel', 'Management Software', 'in India'],
     subtext: 'Simplify your hotel operations with Asthastay — a powerful cloud-based Hotel PMS, built for hotels, resorts and homestays. Manage reservations, front desk, housekeeping, OTA channel management and GST billing from one platform.',
@@ -496,8 +496,8 @@ const slides = [
   },
   {
     id: 2,
-    image: 'hospitality-contact.webp',
-    alt: 'Hotel staff managing check-in, housekeeping, and billing in one workspace',
+    image: 'hero-reception-desk.jpg',
+    alt: 'Hotel front desk team checking in guests using Asthastay cloud hotel PMS',
     eyebrow: 'CLOUD HOTEL PMS · BUILT FOR INDIA',
     headlineLines: ['Simpler Hotel', 'Operations from', 'Check-In to Check-Out'],
     subtext: 'Give your front desk, housekeeping, and billing teams one shared browser-based workspace with GST-compliant folios and live room status.',
