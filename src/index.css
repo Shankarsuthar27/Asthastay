@@ -78,7 +78,9 @@
     padding: 8px 0 12px;
     font: 400 14px/18px "Myriad Pro", "Segoe UI", Arial, sans-serif;
     color: #272521;
-    background-color: rgb(255 255 255 / .96);
+    background-color: rgb(255 255 255 / .72);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgb(228 221 212 / .9);
     box-shadow: 0 6px 24px -18px rgb(39 37 33 / .3);
     transition: background-color 0.5s ease-in-out, transform .25s ease;
@@ -154,7 +156,9 @@
     .header_sec {
       padding: 6px 0 8px;
       color: #fff;
-      background-color: #111;
+      background-color: rgb(17 17 17 / .48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom-color: rgb(255 255 255 / .14);
       box-shadow: none;
     }
@@ -174,7 +178,9 @@
     .header-dropdown { position: absolute; top: calc(100% + 2px); left: 0; }
     .header_sec.desktop-at-top {
       color: #fff;
-      background-color: #111;
+      background-color: rgb(17 17 17 / .32);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border-bottom-color: rgb(255 255 255 / .14);
       box-shadow: none;
     }
