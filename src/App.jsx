@@ -49,7 +49,7 @@ const features = [
     title: 'Hotel Reservation & Booking Software',
     summary: "Complete control over your hotel's room bookings, tariffs, and availability.",
     bullets: ['Real-time room availability tracking', 'Online booking management', 'Group reservations handling', 'Customizable booking rules and restrictions'],
-    image: 'hospitality-module-0.webp',
+    image: 'pro1.webp',
     alt: 'Hotel reservation and booking software calendar view',
     path: '/hotel-booking-software',
   },
@@ -58,7 +58,7 @@ const features = [
     title: 'Hotel Front Desk Management Software',
     summary: 'Keep arrivals, departures, walk-ins, and guest requests moving smoothly from one desk.',
     bullets: ['Quick check-ins and check-outs', 'Walk-in and group bookings', 'Room upgrades and assignments', 'Live occupancy overview'],
-    image: 'hospitality-module-1.webp',
+    image: 'pro3.webp',
     alt: 'Hotel front desk management software for guest check-in and check-out',
     path: '/hotel-front-desk-software',
   },
@@ -67,23 +67,15 @@ const features = [
     title: 'Hotel CRM & Guest Management',
     summary: 'Give your team the context to make every guest stay more personal.',
     bullets: ['Guest profiles and stay history', 'Preferences and special requests', 'Clear guest communication', 'Consistent service across visits'],
-    image: 'hospitality-module-2.webp',
+    image: 'pro4.webp',
     alt: 'Hotel CRM and guest relationship management profiles',
-  },
-  {
-    id: 'restaurant-services',
-    title: 'Hotel Restaurant & Service Management',
-    summary: 'Coordinate dining and additional services as part of the guest experience.',
-    bullets: ['Track restaurant and service charges', 'Add services to guest folios', 'Keep teams aligned on requests', 'Manage extras alongside room stays'],
-    image: 'hospitality-module-3.webp',
-    alt: 'Hotel restaurant and room service folio management',
   },
   {
     id: 'billing-payments',
     title: 'Hotel GST Billing & Payment Software',
     summary: 'Make billing clearer with GST-compliant folios and a simpler checkout.',
     bullets: ['Generate GST-compliant invoices', 'Split folios and payments', 'Record advance payments', 'Run one-click night audits'],
-    image: 'hospitality-module-4.webp',
+    image: 'pro5.webp',
     alt: 'Hotel GST billing and payment software invoice screen',
     path: '/hotel-billing-software',
   },
@@ -103,15 +95,6 @@ const features = [
     image: 'hospitality-resort-1.webp',
     alt: 'Hotel channel manager and OTA integration for Indian hotels',
     path: '/hotel-channel-manager',
-  },
-  {
-    id: 'housekeeping',
-    title: 'Hotel Housekeeping & Room Management',
-    summary: 'Keep reception and housekeeping aligned with a live room status matrix.',
-    bullets: ['Live clean and dirty room status', 'Occupied and maintenance tracking', 'Browser access on tablets and phones', 'Faster room turnovers'],
-    image: 'room-view.png',
-    alt: 'Hotel housekeeping and live room status matrix',
-    path: '/housekeeping-software',
   },
 ]
 const properties = [
@@ -1134,7 +1117,7 @@ export default function App() {
             <div className="wrap section">
               <Reveal><SectionHeading tag="Cloud PMS · Built for hospitality" title="Powerful Hotel PMS Software for Modern Hotels" copy="Manage reservations, guest stays, channel inventory, and daily hotel operations from one cloud-based platform." /></Reveal>
             </div>
-            <div className="grid w-full grid-cols-1 gap-0 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid w-full grid-cols-1 gap-0 md:grid-cols-2 lg:grid-cols-3">
               {features.map((feature, index) => <FeatureCard key={feature.id} feature={feature} index={index} activeFeature={activeFeature} setActiveFeature={setActiveFeature} navigate={navigate} />)}
             </div>
             <div className="wrap section text-center">
