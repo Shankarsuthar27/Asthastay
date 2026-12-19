@@ -1184,7 +1184,7 @@ export default function App() {
             <div className="wrap section">
               <Reveal><SectionHeading tag="Cloud PMS · Built for hospitality" title="Powerful Hotel PMS Software for Modern Hotels" copy="Manage reservations, guest stays, channel inventory, and daily hotel operations from one cloud-based platform." /></Reveal>
             </div>
-            <div className="grid w-full grid-cols-1 gap-0 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid w-full grid-cols-1 gap-[2px] border-y-[2px] border-white bg-white md:grid-cols-2 lg:grid-cols-3">
               {features.map((feature, index) => <FeatureCard key={feature.id} feature={feature} index={index} activeFeature={activeFeature} setActiveFeature={setActiveFeature} navigate={navigate} />)}
             </div>
             <div className="wrap section text-center">
