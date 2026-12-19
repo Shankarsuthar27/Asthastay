@@ -197,7 +197,7 @@ const faqs = [
   ],
   [
     'How can I book a free hotel PMS demo?',
-    'Click any "Book Free Demo" button on this website, visit the /demo page, email info@asthasoftindia.com, or call +91 70233 18111 / +91 96644 71637 to schedule a live walkthrough.',
+    'Click any "Book Free Demo" button on this website, visit the /demo page, email info@asthasoftindia.com, or call +91 70233 18111 to schedule a live walkthrough.',
   ],
 ]
 const baseOrganizationSchema = {
@@ -206,7 +206,7 @@ const baseOrganizationSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/images/asthasay-logo.png`,
   email: 'info@asthasoftindia.com',
-  telephone: ['+91-7023318111', '+91-9664471637'],
+  telephone: '+91-7023318111',
   contactPoint: {
     '@type': 'ContactPoint',
     telephone: '+91-7023318111',
@@ -410,11 +410,6 @@ function Header({ currentPath, navigate }) {
           <a href="tel:+917023318111" className="inline-flex items-center gap-1 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 hover:underline sm:gap-1.5">
             <Phone size={12} className="shrink-0 sm:size-[13px]" aria-hidden="true" />
             <span>+91 70233 18111</span>
-          </a>
-          <span aria-hidden="true" className="hidden opacity-40 sm:inline">|</span>
-          <a href="tel:+919664471637" className="hidden items-center gap-1.5 whitespace-nowrap opacity-90 transition-opacity hover:opacity-100 hover:underline sm:inline-flex">
-            <Phone size={13} className="shrink-0" aria-hidden="true" />
-            <span>+91 96644 71637</span>
           </a>
         </div>
       </div>
@@ -976,12 +971,6 @@ function Footer({ navigate }) {
               <span>+91 70233 18111</span>
             </a>
           </li>
-          <li>
-            <a href="tel:+919664471637" className="inline-flex items-center gap-2 whitespace-nowrap hover:text-blue-700">
-              <Phone size={15} className="shrink-0 text-blue-700" aria-hidden="true" />
-              <span>+91 96644 71637</span>
-            </a>
-          </li>
         </ul>
       </div>
     </div>
@@ -1036,8 +1025,6 @@ function Contact({ open }) {
         <p className="mt-3 text-sm leading-6 text-slate-700">
           Call us directly:{' '}
           <a href="tel:+917023318111" className="font-semibold text-blue-700 hover:underline">+91 70233 18111</a>
-          {' · '}
-          <a href="tel:+919664471637" className="font-semibold text-blue-700 hover:underline">+91 96644 71637</a>
         </p>
         <Button variant="primary" className="mt-6" onClick={() => {
           trackEvent('demo_cta_click', { location: 'contact_section' })

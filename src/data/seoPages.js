@@ -483,7 +483,7 @@ export const SEO_PAGES = {
     faqs: [
       [
         'How can I book a free hotel PMS demo?',
-        'Use the demo request form on this page, email info@asthasoftindia.com, or call +91 70233 18111 / +91 96644 71637 with your property name, room count, and preferred time.',
+        'Use the demo request form on this page, email info@asthasoftindia.com, or call +91 70233 18111 with your property name, room count, and preferred time.',
       ],
     ],
     relatedPaths: ['/pricing', '/hotel-pms-software', '/integrations', '/blog'],
