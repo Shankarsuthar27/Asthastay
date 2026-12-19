@@ -662,22 +662,50 @@ function Hero({ open }) {
 
 function Story() {
   const reduced = useReducedMotion()
-  return <section id="solving" aria-label="Hotel operations at a glance" className="bg-[#f7f4ef] text-slate-900">
+  const ease = [.22, 1, .36, 1]
+  return <section id="solving" aria-label="Hotel operations at a glance" className="overflow-hidden bg-[#f7f4ef] text-slate-900">
     <div className="wrap space-y-14 py-14 sm:space-y-32 sm:py-24">
       {[
         ['Smart Hotel Property', 'Management System', metrics[0], 'hospitality-resort-0.webp', 'Palm trees at a coastal resort managed with Asthastay hotel PMS'],
         ['Cloud-Based Hotel', 'Automation Software', metrics[1], 'hospitality-resort-1.webp', 'Resort pool at dusk using cloud-based hotel automation software'],
       ].map(([title, sub, [number, label], image, alt], i) => <motion.div
         key={title}
-        initial={reduced ? false : { opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={reduced ? false : { opacity: 0 }}
+        whileInView={{ opacity: 1 }}
         viewport={{ once: true, amount: .2 }}
-        transition={reduced ? { duration: 0 } : { duration: .55, delay: i * .1, ease: [.22, 1, .36, 1] }}
-        className="story-row grid grid-cols-2 items-center gap-5 sm:grid-cols-[1fr_1.6fr_1fr] sm:gap-8"
+        transition={reduced ? { duration: 0 } : { duration: .45, ease }}
+        className="story-row group grid grid-cols-2 items-center gap-5 sm:grid-cols-[1fr_1.6fr_1fr] sm:gap-8"
       >
-        <h2 className="order-2 text-lg leading-tight font-normal sm:order-none sm:text-2xl"><strong className="font-bold">{title}</strong><span className="block text-slate-600">{sub}</span></h2>
-        <div className={`order-1 col-span-2 mx-auto w-full max-w-[450px] overflow-hidden sm:order-none sm:col-span-1 ${i === 0 ? 'aspect-[2/1] rounded-t-[50%_100%]' : 'aspect-[1.6] rounded-t-2xl rounded-b-[50%_65%]'}`}><Photo file={image} alt={alt} /></div>
-        <div className="order-3 text-right sm:order-none"><p className="text-2xl font-extrabold tracking-tight tabular-nums sm:text-4xl"><MetricValue value={number} /></p><p className="mt-1 text-sm text-slate-600">{label}</p></div>
+        <motion.h2
+          initial={reduced ? false : { opacity: 0, x: -28 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: .25 }}
+          transition={reduced ? { duration: 0 } : { duration: .65, delay: .06, ease }}
+          className="order-2 text-lg leading-tight font-normal transition-transform duration-500 ease-out group-hover:translate-x-1 sm:order-none sm:text-2xl"
+        >
+          <strong className="font-bold">{title}</strong>
+          <span className="block text-slate-600">{sub}</span>
+        </motion.h2>
+        <motion.div
+          initial={reduced ? false : { opacity: 0, y: 24, scale: .93 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          whileHover={reduced ? undefined : { y: -4 }}
+          viewport={{ once: true, amount: .25 }}
+          transition={reduced ? { duration: 0 } : { duration: .7, delay: .14, ease }}
+          className={`order-1 col-span-2 mx-auto w-full max-w-[450px] overflow-hidden shadow-[0_20px_50px_-30px_rgba(39,37,33,0.45)] transition-shadow duration-500 group-hover:shadow-[0_28px_65px_-28px_rgba(146,83,38,0.35)] sm:order-none sm:col-span-1 ${i === 0 ? 'aspect-[2/1] rounded-t-[50%_100%]' : 'aspect-[1.6] rounded-t-2xl rounded-b-[50%_65%]'}`}
+        >
+          <Photo file={image} alt={alt} className="transition-transform duration-700 ease-out group-hover:scale-105" />
+        </motion.div>
+        <motion.div
+          initial={reduced ? false : { opacity: 0, x: 28 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: .25 }}
+          transition={reduced ? { duration: 0 } : { duration: .65, delay: .22, ease }}
+          className="order-3 text-right transition-transform duration-500 ease-out group-hover:-translate-x-1 sm:order-none"
+        >
+          <p className="text-2xl font-extrabold tracking-tight tabular-nums text-slate-900 transition-colors duration-300 group-hover:text-blue-700 sm:text-4xl"><MetricValue value={number} /></p>
+          <p className="mt-1 text-sm text-slate-600">{label}</p>
+        </motion.div>
       </motion.div>)}
     </div>
   </section>
@@ -1284,8 +1312,31 @@ export default function App() {
               <dl className="mx-auto my-9 grid max-w-3xl grid-cols-2 gap-4 sm:grid-cols-4">
                 {metrics.map(([value, label], i) => <Reveal as={motion.div} key={label} delay={i * .05}><dt className="text-2xl font-extrabold tracking-tight text-[#824919]"><MetricValue value={value} /></dt><dd className="mt-1 text-sm text-[#4f4b42]">{label}</dd></Reveal>)}
               </dl>
-              <ul className="flex flex-wrap justify-center gap-x-9 gap-y-4 border-y border-[#d5d1c9] py-7 text-lg font-extrabold tracking-tight text-[#514e46]">
-                {['Booking.com', 'MakeMyTrip', 'Goibibo', 'Agoda', 'Airbnb'].map((name, i) => <Reveal as={motion.li} key={name} delay={i * .04} className="transition-colors duration-200 hover:text-blue-700">{name}</Reveal>)}
+              <ul className="flex flex-wrap items-center justify-center gap-2.5 border-y border-[#d5d1c9] py-6 sm:gap-5 sm:py-7">
+                {[
+                  ['Booking.com', 'ota-booking.png'],
+                  ['MakeMyTrip', 'ota-makemytrip.jpg'],
+                  ['Goibibo', 'ota-goibibo.png'],
+                  ['Agoda', 'ota-agoda.jpg'],
+                  ['Airbnb', 'ota-airbnb.png'],
+                ].map(([name, logo], i) => (
+                  <Reveal
+                    as={motion.li}
+                    key={name}
+                    delay={i * .04}
+                    hoverLift
+                    title={name}
+                    className="inline-flex items-center justify-center rounded-xl border border-[#d5d1c9] bg-white p-2 text-base font-bold tracking-tight text-[#514e46] shadow-xs transition-colors duration-200 hover:border-blue-300 hover:text-blue-700 sm:gap-3 sm:px-4 sm:py-2.5"
+                  >
+                    <img
+                      src={imageUrl(logo)}
+                      alt={name}
+                      loading="lazy"
+                      className="h-9 w-9 shrink-0 rounded-md object-contain sm:h-8 sm:w-10"
+                    />
+                    <span className="hidden sm:inline">{name}</span>
+                  </Reveal>
+                ))}
               </ul>
               <div className="mt-6">
                 <a href="/integrations" onClick={e => { e.preventDefault(); navigate('/integrations') }} className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline">
