@@ -1350,14 +1350,11 @@ export default function App() {
               <Reveal>
                 <h2 className="text-center text-2xl font-semibold tracking-tight sm:text-3xl">Our Trusted Clients</h2>
               </Reveal>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
-                {clients.map((client, i) => <Reveal key={client.image} className="w-44" delay={i * .04} hoverLift>
-                  <figure className="overflow-hidden rounded-xl border border-slate-200 bg-[#f7f4ef] p-4 text-center shadow-sm transition-shadow duration-200 hover:shadow-lg">
-                    <div className="mx-auto w-28 overflow-hidden rounded-lg border border-slate-200 bg-white">
-                      <img src={imageUrl(client.image)} alt={`${client.name} logo`} width={768} height={768} loading="lazy" className="block aspect-square h-auto w-full object-contain" />
-                    </div>
-                    <figcaption className="mt-3 text-sm font-semibold text-slate-900">{client.name}</figcaption>
-                  </figure>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-5 sm:gap-8">
+                {clients.map((client, i) => <Reveal key={client.image} className="w-24 sm:w-28" delay={i * .04} hoverLift>
+                  <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition-shadow duration-200 hover:shadow-lg">
+                    <img src={imageUrl(client.image)} alt={`${client.name} logo`} width={768} height={768} loading="lazy" className="block aspect-square h-auto w-full object-contain" />
+                  </div>
                 </Reveal>)}
               </div>
             </div>
