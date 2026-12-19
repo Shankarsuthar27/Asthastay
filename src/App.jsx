@@ -574,8 +574,10 @@ function Hero({ open }) {
   const transition = reduced
     ? { duration: 0 }
     : { duration: 0.65, ease: [0.4, 0, 0.2, 1] }
+  const textEase = [0.22, 1, 0.36, 1]
   const slide = slides[index]
   const HeadingTag = index === 0 ? 'h1' : 'h2'
+  const MotionHeading = index === 0 ? motion.h1 : motion.h2
 
   return <section
     aria-label="Hotel management highlights"
@@ -583,7 +585,7 @@ function Hero({ open }) {
     onMouseEnter={() => setPaused(true)}
     onMouseLeave={() => setPaused(false)}
   >
-    <AnimatePresence mode="sync" initial={false}>
+    <AnimatePresence mode="sync">
       <motion.div
         key={slide.id}
         initial={{ opacity: 0 }}
@@ -593,30 +595,73 @@ function Hero({ open }) {
         className="absolute inset-0"
         aria-live="polite"
       >
-        <Photo file={slide.image} alt={slide.alt} eager className="absolute inset-0" />
+        <motion.div
+          initial={reduced ? false : { scale: 1.06 }}
+          animate={{ scale: 1 }}
+          transition={reduced ? { duration: 0 } : { duration: 6, ease: 'easeOut' }}
+          className="absolute inset-0"
+        >
+          <Photo file={slide.image} alt={slide.alt} eager className="absolute inset-0" />
+        </motion.div>
         <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-black/30" />
         <div className="relative z-10 mx-auto flex h-full max-w-7xl items-start px-3 pt-28 sm:items-center sm:px-6 sm:pt-10 md:px-16">
           <div className="w-full min-w-0 max-w-3xl">
-            <p className="mb-2 text-[11px] font-bold tracking-[0.14em] text-[#f6cd96] uppercase sm:mb-3 sm:text-xs">{slide.eyebrow}</p>
-            <HeadingTag className="text-2xl leading-[1.08] font-bold tracking-tight text-white sm:text-4xl sm:leading-tight md:text-6xl">
-                {slide.headlineLines.map((line, i) => <span key={line} className="inline sm:block">{line}{i < slide.headlineLines.length - 1 ? ' ' : ''}</span>)}
-            </HeadingTag>
-            <p className="mt-3 max-w-[38rem] text-sm leading-5 text-white/90 sm:mt-4 sm:text-base sm:leading-6">{slide.subtext}</p>
+            <motion.p
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduced ? { duration: 0 } : { duration: 0.5, delay: 0.08, ease: textEase }}
+              className="mb-2 text-[11px] font-bold tracking-[0.14em] text-[#f6cd96] uppercase sm:mb-3 sm:text-xs"
+            >
+              {slide.eyebrow}
+            </motion.p>
+            <MotionHeading className="text-2xl leading-[1.08] font-bold tracking-tight text-white sm:text-4xl sm:leading-tight md:text-6xl">
+              {slide.headlineLines.map((line, i) => (
+                <motion.span
+                  key={line}
+                  initial={reduced ? false : { opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={reduced ? { duration: 0 } : { duration: 0.55, delay: 0.14 + i * 0.07, ease: textEase }}
+                  className="inline sm:block"
+                >
+                  {line}{i < slide.headlineLines.length - 1 ? ' ' : ''}
+                </motion.span>
+              ))}
+            </MotionHeading>
+            <motion.p
+              initial={reduced ? false : { opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduced ? { duration: 0 } : { duration: 0.55, delay: 0.34, ease: textEase }}
+              className="mt-3 max-w-[38rem] text-sm leading-5 text-white/90 sm:mt-4 sm:text-base sm:leading-6"
+            >
+              {slide.subtext}
+            </motion.p>
             <ul className="mt-4 hidden flex-wrap gap-2 sm:flex">
-              {slide.badges.map(badge => (
-                <li key={badge} className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-3 py-1 text-xs font-medium text-white/95">
+              {slide.badges.map((badge, i) => (
+                <motion.li
+                  key={badge}
+                  initial={reduced ? false : { opacity: 0, y: 10, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  whileHover={reduced ? undefined : { y: -2, borderColor: 'rgba(246, 205, 150, 0.7)' }}
+                  transition={reduced ? { duration: 0 } : { duration: 0.4, delay: 0.42 + i * 0.05, ease: textEase }}
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-black/35 px-3 py-1 text-xs font-medium text-white/95 backdrop-blur-xs transition-colors duration-200"
+                >
                   <Check size={13} className="text-[#f6cd96]" aria-hidden="true" />
                   {badge}
-                </li>
+                </motion.li>
               ))}
             </ul>
-            <div className="absolute right-3 bottom-16 left-3 mt-3 flex flex-wrap items-center gap-2 sm:static sm:mt-6 sm:gap-3">
+            <motion.div
+              initial={reduced ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={reduced ? { duration: 0 } : { duration: 0.5, delay: 0.54, ease: textEase }}
+              className="absolute right-3 bottom-16 left-3 mt-3 flex flex-wrap items-center gap-2 sm:static sm:mt-6 sm:gap-3"
+            >
               <button type="button" onClick={() => {
                 trackEvent('demo_cta_click', { location: 'hero' })
                 open('demo')
-              }} className="border border-white bg-white px-4 py-2 text-[11px] font-semibold text-slate-900 transition-colors hover:bg-[#f6cd96] sm:px-6 sm:py-2.5 sm:text-sm">{slide.primaryCta}</button>
-              <Button href="#features" variant="outline-light" className="border border-white/80 px-4 py-2 text-[11px] font-medium sm:px-6 sm:py-2.5 sm:text-sm">{slide.secondaryCta} <ArrowRight size={14} className="sm:size-4" /></Button>
-            </div>
+              }} className="border border-white bg-white px-4 py-2 text-[11px] font-semibold text-slate-900 transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#f6cd96] active:scale-[0.98] sm:px-6 sm:py-2.5 sm:text-sm">{slide.primaryCta}</button>
+              <Button href="#features" variant="outline-light" className="border border-white/80 px-4 py-2 text-[11px] font-medium transition-all duration-200 hover:-translate-y-0.5 sm:px-6 sm:py-2.5 sm:text-sm">{slide.secondaryCta} <ArrowRight size={14} className="sm:size-4" /></Button>
+            </motion.div>
           </div>
         </div>
       </motion.div>
