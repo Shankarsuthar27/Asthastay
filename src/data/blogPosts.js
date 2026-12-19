@@ -85,7 +85,7 @@ export const BLOG_POSTS = [
         heading: 'Common Pricing Models in India',
         paragraphs: [
           'Most cloud hotel PMS providers in India price by room count tiers (for example, up to 15 rooms, up to 40 rooms, or custom enterprise tiers) with monthly or annual billing options.',
-          'At Asthastay, illustrative plans start at ₹2,499/month for up to 15 rooms (Starter) and ₹4,999/month for up to 40 rooms (Growth), with custom pricing for 40+ rooms or multi-property portfolios. Always confirm final rates and applicable GST during your demo.',
+          'At Asthastay, suggested monthly plans start at Rs. 899/month for Basic and Rs. 1,999/month for Professional, with custom Enterprise pricing for multi-property portfolios. Always confirm final rates and applicable GST during your demo.',
         ],
       },
       {
@@ -346,13 +346,13 @@ export const BLOG_POSTS = [
       {
         heading: '10 to 15 Rooms: Focus on Core Speed & GST Billing',
         paragraphs: [
-          'Smaller properties need fast check-ins, a clear room calendar, and clean GST invoices. Asthastay’s Starter plan (up to 15 rooms) covers these essentials.',
+          'Smaller properties need fast check-ins, a clear room calendar, and clean GST invoices. Asthastay’s Basic plan (Rs. 899/month) covers core PMS and Basic reports, with optional Restaurant POS and add-on Channel Manager.',
         ],
       },
       {
-        heading: '20 to 40 Rooms: Add OTA Sync & Role-Based Access',
+        heading: '20 to 40 Rooms: Add Channel Manager, POS & Advanced Reports',
         paragraphs: [
-          'Mid-sized hotels see higher OTA volume and larger teams. Asthastay’s Growth plan (up to 40 rooms) adds the OTA channel manager, direct booking engine, and role-based staff access.',
+          'Mid-sized hotels see higher OTA volume and larger teams. Asthastay’s Professional plan (Rs. 1,999/month) includes PMS, Restaurant POS, Channel Manager, and Advanced reports, with optional Multi-property and API Access.',
         ],
       },
       {

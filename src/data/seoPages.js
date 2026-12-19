@@ -38,7 +38,7 @@ export const SEO_PAGES = {
       ],
       [
         'Can Asthastay manage both small hotels and multi-property groups?',
-        'Yes. Asthastay offers plans starting for properties up to 15 rooms, growth plans up to 40 rooms, and Enterprise plans for 40+ rooms or multi-property hospitality groups.',
+        'Yes. Asthastay offers Basic (Rs. 899/month) and Professional (Rs. 1,999/month) plans for independent properties, plus custom Enterprise plans with multi-property controls and API access.',
       ],
     ],
     relatedPaths: ['/hotel-front-desk-software', '/hotel-billing-software', '/hotel-channel-manager', '/pricing'],
@@ -284,7 +284,7 @@ export const SEO_PAGES = {
     path: '/small-hotel-management-software',
     title: 'Hotel Management Software for Small Hotels | Asthastay',
     description:
-      'Affordable cloud hotel management software for small hotels, boutique properties, and homestays in India. Plans starting at ₹2,499/month (illustrative).',
+      'Affordable cloud hotel management software for small hotels, boutique properties, and homestays in India. Plans starting at Rs. 899/month.',
     eyebrow: 'Small Hotels, Homestays & Boutique Stays',
     h1: 'Hotel Management Software for Small Hotels',
     lead: 'Built for independent hotels, 10–40 room properties, hostels, and homestays that want clean cloud PMS workflows without complex enterprise bloat.',
@@ -305,15 +305,15 @@ export const SEO_PAGES = {
       },
     ],
     checklist: [
-      'Starter plan designed for properties up to 15 rooms',
-      'Growth plan for properties up to 40 rooms with OTA sync',
+      'Basic plan starting at Rs. 899/month with core PMS and Basic reports',
+      'Professional plan at Rs. 1,999/month with Restaurant POS, Channel Manager, and Advanced reports',
       'GST-compliant invoicing and advance payment tracking',
       'Easy for small front-desk teams to learn',
     ],
     faqs: [
       [
         'Which Asthastay plan is best for a 10-room or 15-room hotel?',
-        'The Starter plan covers properties up to 15 rooms with core cloud PMS, front desk, reservations, GST folios, and live room status. If you also need the OTA channel manager and direct booking engine, the Growth plan supports up to 40 rooms.',
+        'The Basic plan (Rs. 899/month) covers core PMS and Basic reports, with optional Restaurant POS and add-on Channel Manager. If you want Restaurant POS, Channel Manager, and Advanced reports included, choose the Professional plan (Rs. 1,999/month).',
       ],
     ],
     relatedPaths: ['/pricing', '/hotel-pms-software', '/hotel-billing-software', '/demo'],
@@ -322,7 +322,7 @@ export const SEO_PAGES = {
     path: '/hotel-booking-engine',
     title: 'Direct Hotel Booking Engine Software | Asthastay',
     description:
-      'Capture direct hotel bookings alongside your OTA channels with Asthastay’s direct booking engine included in the Growth and Enterprise PMS plans.',
+      'Capture direct hotel bookings alongside your OTA channels with Asthastay’s direct booking engine included in the Professional and Enterprise PMS plans.',
     eyebrow: 'Direct Bookings',
     h1: 'Direct Hotel Booking Engine Software',
     lead: 'Turn website visitors into direct reservations that flow straight into your cloud PMS and sync automatically with your room inventory.',
@@ -338,20 +338,20 @@ export const SEO_PAGES = {
         copy: 'Keep direct room availability aligned with your front desk and OTA channel manager.',
       },
       {
-        title: 'Included in Growth & Enterprise',
-        copy: 'Pair your direct booking engine with OTA channel management and role-based staff access.',
+        title: 'Included in Professional & Enterprise',
+        copy: 'Pair your direct booking engine with OTA channel management, Restaurant POS, and Advanced reporting.',
       },
     ],
     checklist: [
       'Direct reservations synced to your PMS calendar',
       'Real-time room availability checks',
       'Consistent pricing alongside OTA channels',
-      'Available in Growth and Enterprise plans',
+      'Available in Professional and Enterprise plans',
     ],
     faqs: [
       [
         'Which Asthastay plan includes the direct booking engine?',
-        'The direct booking engine is included in the Growth plan (up to 40 rooms) and Enterprise plan.',
+        'The direct booking engine is available with the Professional (Rs. 1,999/month) and Enterprise plans.',
       ],
     ],
     relatedPaths: ['/hotel-channel-manager', '/hotel-booking-software', '/pricing', '/demo'],
@@ -360,36 +360,49 @@ export const SEO_PAGES = {
     path: '/pricing',
     title: 'Hotel Management Software Price in India | Asthastay',
     description:
-      'Compare Asthastay cloud hotel management software pricing in India. Illustrative plans starting at ₹2,499/month for up to 15 rooms. Book a free demo.',
+      'Compare Asthastay cloud hotel management software pricing in India. Suggested monthly plans starting at Rs. 899/month for Basic and Rs. 1,999/month for Professional.',
     eyebrow: 'Transparent Plans',
     h1: 'Affordable Hotel Management Software Pricing',
-    lead: 'Choose a cloud hotel PMS plan based on your room count and the operational tools your property needs. Confirm final rates and applicable taxes with our team.',
+    lead: 'Choose a cloud hotel PMS plan based on your room count and the tools your team needs. Confirm final rates and applicable taxes before subscribing.',
     image: 'hospitality-contact.webp',
     imageAlt: 'Asthastay hotel management software pricing plans in India',
     highlights: [
       {
-        title: 'Starter — Up to 15 Rooms',
-        copy: 'Illustrative ₹2,499/month (or ₹23,990/year billed yearly). Includes core cloud PMS, front desk & reservations, GST folios & billing, and live room status.',
+        title: 'Basic — Rs. 899 / month',
+        copy: 'Includes PMS and Basic reports. Restaurant POS is optional, and Channel Manager is available as an add-on.',
       },
       {
-        title: 'Growth — Up to 40 Rooms',
-        copy: 'Illustrative ₹4,999/month (or ₹47,990/year billed yearly). Adds OTA channel manager, direct booking engine, and role-based staff access.',
+        title: 'Professional — Rs. 1,999 / month',
+        copy: 'Includes PMS, Restaurant POS, Channel Manager, and Advanced reports. Multi-property and API Access are optional.',
       },
       {
-        title: 'Enterprise — Multi-Property / 40+ Rooms',
-        copy: 'Custom pricing tailored to your portfolio with multi-property controls, dedicated support, and custom integration options.',
+        title: 'Enterprise — Custom',
+        copy: 'Includes PMS, Restaurant POS, Channel Manager, Advanced reports, Multi-property controls, and full API Access.',
       },
     ],
+    comparisonTable: {
+      columns: ['Feature', 'Basic', 'Professional', 'Enterprise'],
+      rows: [
+        ['Suggested monthly price', 'Rs. 899', 'Rs. 1,999', 'Custom'],
+        ['PMS', 'Included', 'Included', 'Included'],
+        ['Restaurant POS', 'Optional', 'Included', 'Included'],
+        ['Channel Manager', 'Add-on', 'Included', 'Included'],
+        ['Reports', 'Basic', 'Advanced', 'Advanced'],
+        ['Multi-property', 'No', 'Optional', 'Yes'],
+        ['API Access', 'No', 'Optional', 'Yes'],
+      ],
+      note: 'Suggested monthly pricing in INR. Confirm final rates and taxes before subscribing.',
+    },
     checklist: [
-      'Monthly or yearly billing options (20% annual savings shown on illustrative rates)',
+      'PMS included across Basic, Professional, and Enterprise plans',
+      'Monthly or yearly billing options (20% annual savings shown on suggested rates)',
       'No desktop software installation fees',
-      'Guided demo before you commit',
       'Final subscription pricing and taxes confirmed during onboarding',
     ],
     faqs: [
       [
         'Are the prices shown on the website final?',
-        'Prices shown (₹2,499/month for Starter and ₹4,999/month for Growth) are illustrative in INR. Final subscription rates and applicable GST are confirmed before subscribing.',
+        'Prices shown (Rs. 899/month for Basic and Rs. 1,999/month for Professional) are suggested monthly prices in INR. Final subscription rates and applicable GST are confirmed before subscribing.',
       ],
       [
         'Can I book a free demo before choosing a plan?',

@@ -111,6 +111,44 @@ export function SeoLandingView({ page, navigate, openDemo }) {
             ))}
           </div>
 
+          {page.comparisonTable && (
+            <div className="mt-10">
+              <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+                <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+                  <thead>
+                    <tr className="bg-blue-50 text-slate-900">
+                      {page.comparisonTable.columns.map(col => (
+                        <th key={col} scope="col" className="px-5 py-3.5 font-bold">
+                          {col}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200">
+                    {page.comparisonTable.rows.map(([feature, ...values]) => (
+                      <tr key={feature} className="odd:bg-white even:bg-slate-50/60">
+                        <th scope="row" className="px-5 py-3 font-semibold text-slate-900">
+                          {feature}
+                        </th>
+                        {values.map((val, idx) => (
+                          <td
+                            key={`${feature}-${idx}`}
+                            className={`px-5 py-3 ${idx === 1 ? 'font-medium text-slate-900' : 'text-slate-700'}`}
+                          >
+                            {val}
+                          </td>
+                        ))}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              {page.comparisonTable.note && (
+                <p className="mt-4 text-center text-sm text-slate-600">{page.comparisonTable.note}</p>
+              )}
+            </div>
+          )}
+
           <div className="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:p-8">
             <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">What Is Included</h2>
             <ul className="mt-5 grid gap-3 sm:grid-cols-2">

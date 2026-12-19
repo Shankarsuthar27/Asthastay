@@ -109,9 +109,54 @@ const steps = [
   ['Automate Daily Operations', 'Run check-ins, housekeeping, and night audits from one dashboard.'],
 ]
 const plans = [
-  { name: 'Starter', rooms: 'Up to 15 rooms', price: 2499, features: ['Core cloud PMS', 'Front desk & reservations', 'GST folios & billing', 'Live room status'] },
-  { name: 'Growth', rooms: 'Up to 40 rooms', price: 4999, popular: true, features: ['Everything in Starter', 'OTA channel manager', 'Direct booking engine', 'Role-based staff access'] },
-  { name: 'Enterprise', rooms: 'Multi-property / 40+ rooms', features: ['Everything in Growth', 'Multi-property controls', 'Dedicated support', 'Custom integrations'] },
+  {
+    name: 'Basic',
+    rooms: 'Core PMS for independent properties',
+    price: 899,
+    features: [
+      { label: 'PMS: Included', available: true },
+      { label: 'Restaurant POS: Optional', available: true },
+      { label: 'Channel Manager: Add-on', available: true },
+      { label: 'Reports: Basic', available: true },
+      { label: 'Multi-property: No', available: false },
+      { label: 'API Access: No', available: false },
+    ],
+  },
+  {
+    name: 'Professional',
+    rooms: 'Full PMS, POS & Channel Manager',
+    price: 1999,
+    popular: true,
+    features: [
+      { label: 'PMS: Included', available: true },
+      { label: 'Restaurant POS: Included', available: true },
+      { label: 'Channel Manager: Included', available: true },
+      { label: 'Reports: Advanced', available: true },
+      { label: 'Multi-property: Optional', available: true },
+      { label: 'API Access: Optional', available: true },
+    ],
+  },
+  {
+    name: 'Enterprise',
+    rooms: 'Multi-property & custom integrations',
+    features: [
+      { label: 'PMS: Included', available: true },
+      { label: 'Restaurant POS: Included', available: true },
+      { label: 'Channel Manager: Included', available: true },
+      { label: 'Reports: Advanced', available: true },
+      { label: 'Multi-property: Yes', available: true },
+      { label: 'API Access: Yes', available: true },
+    ],
+  },
+]
+const pricingComparison = [
+  ['Suggested monthly price', 'Rs. 899', 'Rs. 1,999', 'Custom'],
+  ['PMS', 'Included', 'Included', 'Included'],
+  ['Restaurant POS', 'Optional', 'Included', 'Included'],
+  ['Channel Manager', 'Add-on', 'Included', 'Included'],
+  ['Reports', 'Basic', 'Advanced', 'Advanced'],
+  ['Multi-property', 'No', 'Optional', 'Yes'],
+  ['API Access', 'No', 'Optional', 'Yes'],
 ]
 const faqs = [
   [
@@ -128,11 +173,11 @@ const faqs = [
   ],
   [
     'How much does hotel PMS software cost in India?',
-    'Cloud hotel PMS pricing in India typically scales by room count. Asthastay offers illustrative plans starting at ₹2,499/month for up to 15 rooms and ₹4,999/month for up to 40 rooms, with custom pricing for larger or multi-property portfolios. Confirm final rates and taxes before subscribing.',
+    'Cloud hotel PMS pricing in India typically scales by property size and included modules. Asthastay offers suggested monthly plans starting at Rs. 899/month for Basic and Rs. 1,999/month for Professional, with custom Enterprise pricing for multi-property portfolios. Confirm final rates and taxes before subscribing.',
   ],
   [
     'Which hotel software is suitable for small hotels?',
-    'Small hotels, boutique stays, and homestays benefit most from browser-based cloud PMS software that requires no local servers. Asthastay’s Starter plan (up to 15 rooms) and Growth plan (up to 40 rooms) are built specifically for independent properties.',
+    'Small hotels, boutique stays, and homestays benefit most from browser-based cloud PMS software that requires no local servers. Asthastay’s Basic plan (Rs. 899/month) and Professional plan (Rs. 1,999/month) are built for independent properties.',
   ],
   [
     'Does Asthastay support GST billing?',
@@ -734,11 +779,33 @@ function Pricing({ open }) {
             trackEvent('pricing_plan_cta_click', { plan: plan.name })
             open('demo', plan.name)
           }} variant={plan.popular ? 'primary' : 'secondary'} className="mt-6 w-full">{plan.price ? 'Book a Free Demo' : 'Talk to Sales'} <ArrowRight size={16} /></Button>
-          <ul className="mt-6 space-y-3 border-t border-slate-200 pt-5">{plan.features.map(text => <li key={text} className="flex items-start gap-2.5 text-sm text-slate-700"><Check className="shrink-0 text-blue-700" size={17} />{text}</li>)}</ul>
+          <ul className="mt-6 space-y-3 border-t border-slate-200 pt-5">{plan.features.map(item => <li key={item.label} className={`flex items-start gap-2.5 text-sm ${item.available ? 'text-slate-700' : 'text-slate-400'}`}>{item.available ? <Check className="mt-0.5 shrink-0 text-blue-700" size={17} /> : <X className="mt-0.5 shrink-0 text-slate-400" size={17} />}<span>{item.label}</span></li>)}</ul>
           </article>
         </Reveal>)}
       </div>
-      <p className="mt-5 text-center text-sm text-slate-600">Illustrative pricing in INR. Confirm final rates and taxes before subscribing.</p>
+      <div className="mt-10 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <table className="w-full min-w-[560px] border-collapse text-left text-sm">
+          <thead>
+            <tr className="bg-blue-50 text-slate-900">
+              <th scope="col" className="px-5 py-3.5 font-bold">Feature</th>
+              <th scope="col" className="px-5 py-3.5 font-bold">Basic</th>
+              <th scope="col" className="px-5 py-3.5 font-bold">Professional</th>
+              <th scope="col" className="px-5 py-3.5 font-bold">Enterprise</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-200">
+            {pricingComparison.map(([feature, basic, professional, enterprise]) => (
+              <tr key={feature} className="odd:bg-white even:bg-slate-50/60">
+                <th scope="row" className="px-5 py-3 font-semibold text-slate-900">{feature}</th>
+                <td className="px-5 py-3 text-slate-700">{basic}</td>
+                <td className="px-5 py-3 font-medium text-slate-900">{professional}</td>
+                <td className="px-5 py-3 text-slate-700">{enterprise}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-5 text-center text-sm text-slate-600">Suggested monthly pricing in INR. Confirm final rates and taxes before subscribing.</p>
     </div>
   </section>
 }
