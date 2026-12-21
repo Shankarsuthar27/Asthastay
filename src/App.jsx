@@ -325,6 +325,7 @@ function Header({ currentPath, navigate }) {
   const [menu, setMenu] = useState(false)
   const [product, setProduct] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
+  const [isSmallMobile, setIsSmallMobile] = useState(false)
   const [navHidden, setNavHidden] = useState(false)
   const [desktopAtTop, setDesktopAtTop] = useState(() => typeof window === 'undefined' || (currentPath === '/' && window.scrollY < 10))
   const header = useRef(null)
@@ -334,10 +335,17 @@ function Header({ currentPath, navigate }) {
   const productItem = useRef(null)
   useEffect(() => {
     const breakpoint = window.matchMedia('(max-width: 991px)')
+    const smallBreakpoint = window.matchMedia('(max-width: 639px)')
     const updateBreakpoint = event => setIsMobile(event.matches)
+    const updateSmallBreakpoint = event => setIsSmallMobile(event.matches)
     setIsMobile(breakpoint.matches)
+    setIsSmallMobile(smallBreakpoint.matches)
     breakpoint.addEventListener('change', updateBreakpoint)
-    return () => breakpoint.removeEventListener('change', updateBreakpoint)
+    smallBreakpoint.addEventListener('change', updateSmallBreakpoint)
+    return () => {
+      breakpoint.removeEventListener('change', updateBreakpoint)
+      smallBreakpoint.removeEventListener('change', updateSmallBreakpoint)
+    }
   }, [])
   useEffect(() => {
     if (isMobile || currentPath !== '/') {
@@ -399,7 +407,25 @@ function Header({ currentPath, navigate }) {
       menuButton.current?.focus()
     }
   }
-  return <header className={`header_sec ${!isMobile && desktopAtTop ? 'desktop-at-top' : ''} ${isMobile && navHidden ? 'is-hidden' : ''}`} ref={header} aria-label="Site navigation" onKeyDown={onEscape} onBlur={event => {
+  const headerGlassStyle = !isMobile && desktopAtTop
+    ? {
+        backgroundColor: 'rgba(17, 17, 17, 0.52)',
+        backdropFilter: 'blur(14px) saturate(140%)',
+        WebkitBackdropFilter: 'blur(14px) saturate(140%)',
+      }
+    : isSmallMobile
+      ? {
+          backgroundColor: 'rgba(17, 17, 17, 0.58)',
+          backdropFilter: 'blur(14px) saturate(140%)',
+          WebkitBackdropFilter: 'blur(14px) saturate(140%)',
+        }
+      : {
+          backgroundColor: 'rgba(255, 255, 255, 0.84)',
+          backdropFilter: 'blur(14px) saturate(140%)',
+          WebkitBackdropFilter: 'blur(14px) saturate(140%)',
+        }
+
+  return <header style={headerGlassStyle} className={`header_sec ${!isMobile && desktopAtTop ? 'desktop-at-top' : ''} ${isMobile && navHidden ? 'is-hidden' : ''}`} ref={header} aria-label="Site navigation" onKeyDown={onEscape} onBlur={event => {
     if (!event.currentTarget.contains(event.relatedTarget)) closeMenus()
   }}>
     <div className="border-b border-current/15 pb-1 mb-1.5 sm:pb-1.5 sm:mb-2">
