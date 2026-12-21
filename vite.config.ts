@@ -1,4 +1,8 @@
-import { defineConfig, type HtmlTagDescriptor, type Plugin } from 'vite'
+import { defineConfig, loadEnv, type HtmlTagDescriptor, type Plugin } from 'vite'
+import { adminHandler } from './api/admin.js'
+import { demoHandler } from './api/demo-requests.js'
+import { memoryStore } from './server/demoRequestsService.js'
+import { mockDemoRequests } from './server/mockDemoRequests.js'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 import fs from 'node:fs'
@@ -20,7 +24,21 @@ export default defineConfig(({ mode }) => {
       minify: !emitSourcemaps,
     },
     plugins: [
-react(),
+      react(),
+      {
+        name: 'asthastay-admin-api',
+        configureServer(server) {
+          const env = loadEnv(mode, process.cwd(), 'FIREBASE_')
+          const store = memoryStore(mockDemoRequests())
+          server.middlewares.use('/api/admin', adminHandler(env, store))
+          server.middlewares.use('/api/demo-requests', demoHandler(env, store))
+        },
+        configurePreviewServer(server) {
+          const env = loadEnv(mode, process.cwd(), 'FIREBASE_')
+          server.middlewares.use('/api/admin', adminHandler(env))
+          server.middlewares.use('/api/demo-requests', demoHandler(env))
+        },
+      },
       tailwindcss(),
       figmaSiteConfiguration(siteConfiguration),
       asthastaySitemapPlugin(),

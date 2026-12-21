@@ -10,6 +10,7 @@
     "format": "oxfmt"
   },
   "dependencies": {
+    "firebase-admin": "^14.7.0",
     "framer-motion": "^15.0.1",
     "lucide-react": "^1.89.0",
     "react": "^19.0.0",

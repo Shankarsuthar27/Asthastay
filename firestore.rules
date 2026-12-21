@@ -1,0 +1,12 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // All access goes through the validated website and admin API endpoints.
+    match /demoRequests/{document=**} {
+      allow read, write: if false;
+    }
+    match /adminState/{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

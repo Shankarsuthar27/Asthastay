@@ -1,0 +1,68 @@
+import { randomUUID } from 'node:crypto'
+import { demoRequestsService, fail } from '../server/demoRequestsService.js'
+import { firebaseServices, isPreview, sessionSeconds } from '../server/firebase.js'
+import { readBody } from '../server/readBody.js'
+
+const cookieName = 'asthastay_admin'
+const sampleLogin = { email: 'admin@asthastay.test', password: 'DemoStay!26' }
+
+export function adminHandler(env, previewStore) {
+  const preview = isPreview(env, previewStore)
+  const sessions = new Map()
+  return async (req, res) => {
+    res.setHeader('Content-Type', 'application/json')
+    res.setHeader('Cache-Control', 'private, no-store')
+    const cookie = (token, age) =>
+      res.setHeader(
+        'Set-Cookie',
+        cookieName +
+          '=' +
+          token +
+          '; Path=/api; HttpOnly; SameSite=Strict; Max-Age=' +
+          age +
+          (preview ? '' : '; Secure'),
+      )
+    try {
+      const { action, ...input } = await readBody(req)
+      let token = req.headers.cookie
+        ?.split(/;\s*/)
+        .find((s) => s.startsWith(cookieName + '='))
+        ?.slice(cookieName.length + 1)
+      if (action === 'logout') {
+        cookie('', 0)
+        if (preview) sessions.delete(token)
+        return res.end('{}')
+      }
+      const firebase = preview ? null : firebaseServices(env)
+      let email
+      if (preview) {
+        for (const [id, expires] of sessions) if (expires <= Date.now()) sessions.delete(id)
+        if (action === 'login') {
+          if (input.email !== sampleLogin.email || input.password !== sampleLogin.password)
+            fail(401, 'Incorrect email or password.')
+          token = randomUUID()
+          sessions.set(token, Date.now() + sessionSeconds * 1000)
+          cookie(token, sessionSeconds)
+        }
+        if (sessions.has(token)) email = sampleLogin.email
+      } else if (action === 'login') {
+        const login = await firebase.login(input)
+        email = login.email
+        cookie(login.token, sessionSeconds)
+      } else if (token) {
+        email = await firebase.session(token)
+      }
+      if (action === 'session' || action === 'login')
+        return res.end(JSON.stringify({ email, preview, sampleLogin: preview ? sampleLogin : undefined }))
+      if (!email) fail(401, 'Please sign in again.')
+      const result = await demoRequestsService(preview ? previewStore : firebase.store, action, input)
+      res.end(JSON.stringify(result))
+    } catch (error) {
+      res.statusCode = error.status || 500
+      if (res.statusCode === 401 || res.statusCode === 403) cookie('', 0)
+      res.end(JSON.stringify({ error: error.status ? error.message : 'Admin service unavailable. Try again.' }))
+    }
+  }
+}
+
+export default adminHandler(process.env)

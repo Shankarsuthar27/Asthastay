@@ -3,6 +3,10 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
+.firebase/
+*firebase-adminsdk*.json
+service-account*.json
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo

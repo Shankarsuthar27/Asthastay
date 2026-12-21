@@ -1062,22 +1062,29 @@ function Pricing({ open }) {
 
 function DemoFields() {
   return <>
-    <label className="grid gap-1.5 text-sm font-semibold">Full Name<input name="name" className="field" required pattern={String.raw`.*\S.*`} autoComplete="name" placeholder="Your name" /></label>
-    <label className="grid gap-1.5 text-sm font-semibold">Hotel / Property Name<input name="hotel" className="field" required pattern={String.raw`.*\S.*`} autoComplete="organization" placeholder="Your property name" /></label>
-    <label className="grid gap-1.5 text-sm font-semibold">Total Number of Rooms<input name="rooms" className="field" type="number" min="1" step="1" required placeholder="e.g. 25" /></label>
-    <label className="grid gap-1.5 text-sm font-semibold">Phone / WhatsApp Number<input name="phone" className="field" type="tel" required autoComplete="tel" pattern={String.raw`\+?(?:[ .\(\)\-]*[0-9]){7,15}[ .\(\)\-]*`} title="Enter 7–15 digits, with an optional country code and separators." placeholder="e.g. +91 98765 43210" /></label>
-    <label className="grid gap-1.5 text-sm font-semibold">Email Address<input name="email" className="field" type="email" required autoComplete="email" placeholder="you@yourhotel.com" /></label>
+    <label className="grid gap-1.5 text-sm font-semibold">Full Name<input name="name" maxLength={200} className="field" required pattern={String.raw`.*\S.*`} autoComplete="name" placeholder="Your name" /></label>
+    <label className="grid gap-1.5 text-sm font-semibold">Hotel / Property Name<input name="hotel" maxLength={200} className="field" required pattern={String.raw`.*\S.*`} autoComplete="organization" placeholder="Your property name" /></label>
+    <label className="grid gap-1.5 text-sm font-semibold">Total Number of Rooms<input name="rooms" className="field" type="number" min="1" max="2147483647" step="1" required placeholder="e.g. 25" /></label>
+    <label className="grid gap-1.5 text-sm font-semibold">Phone / WhatsApp Number<input name="phone" maxLength={200} className="field" type="tel" required autoComplete="tel" pattern={String.raw`\+?(?:[ .\(\)\-]*[0-9]){7,15}[ .\(\)\-]*`} title="Enter 7–15 digits, with an optional country code and separators." placeholder="e.g. +91 98765 43210" /></label>
+    <label className="grid gap-1.5 text-sm font-semibold">Email Address<input name="email" maxLength={200} className="field" type="email" required pattern={String.raw`.+@.+\..+`} autoComplete="email" placeholder="you@yourhotel.com" /></label>
   </>
 }
 
 async function postLeadForm(payload) {
-  if (!FORM_ENDPOINT) return { connected: false, ok: true }
-  const response = await fetch(FORM_ENDPOINT, {
+  const endpoint = '/api/demo-requests'
+  const options = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
     body: JSON.stringify(payload),
-  })
-  return { connected: true, ok: response.ok }
+    credentials: 'omit',
+  }
+  const response = await fetch(endpoint, options)
+  if (!response.ok || !(await response.json()).received) throw new Error('Request was not saved')
+
+  // Keep the optional form integration independent of the saved request.
+  if (FORM_ENDPOINT && FORM_ENDPOINT !== endpoint && FORM_ENDPOINT !== location.origin + endpoint) {
+    fetch(FORM_ENDPOINT, { ...options, keepalive: true }).catch(() => {})
+  }
 }
 
 function SiteDialog({ overlay, close }) {
@@ -1086,11 +1093,10 @@ function SiteDialog({ overlay, close }) {
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
-  const [sentToServer, setSentToServer] = useState(false)
   const [actualSize, setActualSize] = useState(false)
   const isZoom = overlay.type === 'zoom'
   const isDemo = overlay.type === 'demo'
-  const heading = isZoom ? overlay.data.label : isDemo ? submitted ? (sentToServer ? 'Demo request received' : 'Demo form complete') : 'Book a Free Demo' : 'Login to your PMS'
+  const heading = isZoom ? overlay.data.label : isDemo ? submitted ? 'Demo request received' : 'Book a Free Demo' : 'Login to your PMS'
   useEffect(() => {
     const current = dialog.current
     const trigger = document.activeElement
@@ -1110,16 +1116,9 @@ function SiteDialog({ overlay, close }) {
     const formData = new FormData(event.currentTarget)
     const payload = { ...Object.fromEntries(formData.entries()), plan: overlay.data || undefined, source: 'demo_modal' }
     try {
-      const result = await postLeadForm(payload)
-      if (!result.ok) {
-        setSubmitError('Unable to submit right now. Please try again or email info@asthasoftindia.com.')
-        return
-      }
-      setSentToServer(result.connected)
+      await postLeadForm(payload)
       setSubmitted(true)
-      if (result.connected) {
-        trackEvent('demo_request_submitted', { plan: overlay.data || 'general' })
-      }
+      trackEvent('demo_request_submitted', { plan: overlay.data || 'general' })
     } catch {
       setSubmitError('Unable to submit right now. Please try again or email info@asthasoftindia.com.')
     } finally {
@@ -1139,13 +1138,13 @@ function SiteDialog({ overlay, close }) {
         <p className="mt-3 text-sm leading-6 text-slate-600">A PMS login URL hasn’t been connected to this site. Use the sign-in link provided by your property administrator.</p>
         <Button className="mt-5" onClick={close}>Back to site</Button>
       </> : submitted ? <>
-        <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-600"><CircleCheck size={21} className="shrink-0 text-emerald-700" /> {sentToServer ? 'Thank you! Your demo request has been submitted. Our team will reach out shortly.' : 'Your details passed validation, but this form isn’t connected to a submission service. Nothing was sent or stored, and no demo was scheduled.'}</p>
+        <p className="mt-3 flex items-start gap-2 text-sm leading-6 text-slate-600"><CircleCheck size={21} className="shrink-0 text-emerald-700" /> Thank you! Your demo request has been submitted. Our team will reach out shortly.</p>
         <Button className="mt-5" onClick={close}>Done</Button>
       </> : <>
-        <p className="mt-2 text-sm leading-6 text-slate-600">{overlay.data ? `Interested in ${overlay.data}? ` : ''}Tell us a little about your property.{FORM_ENDPOINT ? '' : ' This form isn’t connected to a submission service, so your details are not sent or stored.'}</p>
+        <p className="mt-2 text-sm leading-6 text-slate-600">{overlay.data ? `Interested in ${overlay.data}? ` : ''}Tell us a little about your property.</p>
         <form className="mt-5 grid gap-3" onSubmit={submitDemo}>
           <DemoFields />
-          {submitError && <p className="text-sm text-red-700">{submitError}</p>}
+          {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
           <button type="submit" disabled={submitting} className="btn primary mt-2 w-full disabled:opacity-60">{submitting ? 'Submitting...' : 'Request a Demo'} <ArrowRight size={17} /></button>
         </form>
       </>}
@@ -1216,7 +1215,6 @@ function Contact({ open }) {
   const [submitted, setSubmitted] = useState(false)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState('')
-  const [sentToServer, setSentToServer] = useState(false)
   const confirmation = useRef(null)
   useEffect(() => { if (submitted) confirmation.current?.focus() }, [submitted])
   async function handleContactSubmit(event) {
@@ -1225,16 +1223,9 @@ function Contact({ open }) {
     setSubmitting(true)
     const payload = { ...Object.fromEntries(new FormData(event.currentTarget).entries()), source: 'contact_section' }
     try {
-      const result = await postLeadForm(payload)
-      if (!result.ok) {
-        setSubmitError('Unable to submit right now. Please try again or email info@asthasoftindia.com.')
-        return
-      }
-      setSentToServer(result.connected)
+      await postLeadForm(payload)
       setSubmitted(true)
-      if (result.connected) {
-        trackEvent('contact_form_submitted', { source: 'homepage' })
-      }
+      trackEvent('contact_form_submitted', { source: 'homepage' })
     } catch {
       setSubmitError('Unable to submit right now. Please try again or email info@asthasoftindia.com.')
     } finally {
@@ -1262,13 +1253,12 @@ function Contact({ open }) {
       <div className="contact-card rounded-xl p-5 transition-shadow duration-200 hover:shadow-xl sm:p-8">
         <h3 className="text-xl font-bold">Send us a message</h3>
         {submitted ? <div ref={confirmation} tabIndex={-1} className="mt-5">
-          <p className="leading-7 text-slate-600">{sentToServer ? 'Thank you! Your message has been sent and our team will respond shortly.' : 'Your details passed validation. This preview doesn’t send or store your information.'}</p>
+          <p className="leading-7 text-slate-600">Thank you! Your message has been sent and our team will respond shortly.</p>
           <Button variant="secondary" onClick={() => setSubmitted(false)} className="mt-4">Fill out another form</Button>
         </div> : <form className="mt-5 grid gap-3 sm:grid-cols-2" onSubmit={handleContactSubmit}>
           <DemoFields />
-          <label className="grid gap-1.5 text-sm font-semibold sm:col-span-2">Message (optional)<textarea name="message" rows={3} className="field py-2" placeholder="What would you like to see in a demo?" /></label>
-          {!FORM_ENDPOINT && <p className="text-sm text-slate-600 sm:col-span-2">This form isn’t connected to a submission service, so your details are not sent or stored.</p>}
-          {submitError && <p className="text-sm text-red-700 sm:col-span-2">{submitError}</p>}
+          <label className="grid gap-1.5 text-sm font-semibold sm:col-span-2">Message (optional)<textarea name="message" maxLength={2000} rows={3} className="field py-2" placeholder="What would you like to see in a demo?" /></label>
+          {submitError && <p role="alert" className="text-sm text-red-700 sm:col-span-2">{submitError}</p>}
           <button type="submit" disabled={submitting} className="btn primary mt-1 justify-self-start sm:col-span-2 disabled:opacity-60">{submitting ? 'Sending...' : 'Send Message'} <ArrowRight size={16} /></button>
         </form>}
       </div>
@@ -1584,7 +1574,7 @@ export default function App() {
       aria-label="Book Free Demo"
       onClick={() => {
         trackEvent('demo_cta_click', { location: 'floating_button' })
-        open('demo', 'Floating CTA')
+        open('demo')
       }}
       whileHover={{ scale: 1.05, y: -2 }}
       whileTap={{ scale: 0.96 }}
