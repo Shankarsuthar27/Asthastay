@@ -1586,18 +1586,32 @@ export default function App() {
         trackEvent('demo_cta_click', { location: 'floating_button' })
         open('demo', 'Floating CTA')
       }}
-      initial={{ opacity: 0, scale: 0.9, y: 12 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
       whileHover={{ scale: 1.05, y: -2 }}
       whileTap={{ scale: 0.96 }}
-      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
       className="fixed right-3 bottom-3 z-[9990] rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6cd96] sm:right-6 sm:bottom-6"
     >
-      <img
-        src={imageUrl('book-free-demo-btn.png')}
-        alt="Book Free Demo"
-        className="block h-auto w-[128px] drop-shadow-[0_10px_22px_rgba(0,0,0,0.35)] sm:w-[162px]"
-      />
+      <span className="demo-badge-anim relative block">
+        <img
+          src={imageUrl('book-free-demo-btn.png')}
+          alt="Book Free Demo"
+          className="block h-auto w-[128px] sm:w-[162px]"
+        />
+        <span
+          aria-hidden="true"
+          style={{
+            maskImage: `url(${imageUrl('book-free-demo-btn.png')})`,
+            WebkitMaskImage: `url(${imageUrl('book-free-demo-btn.png')})`,
+            maskSize: 'contain',
+            WebkitMaskSize: 'contain',
+            maskRepeat: 'no-repeat',
+            WebkitMaskRepeat: 'no-repeat',
+          }}
+          className="pointer-events-none absolute inset-0 overflow-hidden"
+        >
+          <span className="demo-badge-sweep absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-amber-200/45 to-transparent" />
+        </span>
+      </span>
     </motion.button>
     {overlay && <SiteDialog overlay={overlay} close={() => setOverlay(null)} />}
   </>
