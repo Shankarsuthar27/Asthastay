@@ -5,6 +5,67 @@ import { trackEvent } from '../utils/seo'
 
 const imageUrl = file => `${import.meta.env.BASE_URL}images/${file}`
 
+function KeyPmsIcon({ type }) {
+  const stroke = '#272521'
+  if (type === 'ai') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" className="mx-auto size-12" aria-hidden="true">
+        <path d="M23 10c-5 0-8 3.5-8 7.5 0 1 .2 1.8.6 2.5-2.2 1-3.6 3.1-3.6 5.5 0 2.7 1.7 5 4.2 5.8-.1.5-.2 1-.2 1.5 0 3.2 2.8 5.2 7 5.2V10Z" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M25 14h6l3-3M25 20h10M25 26h8l3 3M25 32h6l2 3" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="35" cy="10" r="1.5" fill={stroke} />
+        <circle cx="37" cy="20" r="1.5" fill={stroke} />
+        <circle cx="37" cy="30" r="1.5" fill={stroke} />
+        <circle cx="34" cy="36" r="1.5" fill={stroke} />
+      </svg>
+    )
+  }
+  if (type === 'pricing') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" className="mx-auto size-12" aria-hidden="true">
+        <path d="M27 10h9v9L19 36l-9-9L27 10Z" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
+        <circle cx="32" cy="15" r="1.8" stroke={stroke} strokeWidth="1.5" />
+        <path d="M20 26c1.2 1 3 1 4 0s1-2.5-.5-3.3c-1.5-.8-2.3-2-1-3.2s3-.8 4 .3M23.5 18v10" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  if (type === 'gst') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" className="mx-auto size-12" aria-hidden="true">
+        <path d="M13 10h18v16M13 10v28h18v-4" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+        <text x="22" y="20" textAnchor="middle" fill={stroke} fontSize="7" fontWeight="700">GST</text>
+        <path d="M17 26h10M17 31h8M29 24l8 5-8 5v-10Z" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+  if (type === 'multiproperty') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" className="mx-auto size-12" aria-hidden="true">
+        <rect x="20" y="18" width="8" height="12" rx="1" stroke={stroke} strokeWidth="1.4" />
+        <rect x="11" y="9" width="7" height="9" rx="1" stroke={stroke} strokeWidth="1.3" />
+        <rect x="30" y="9" width="7" height="9" rx="1" stroke={stroke} strokeWidth="1.3" />
+        <rect x="11" y="30" width="7" height="9" rx="1" stroke={stroke} strokeWidth="1.3" />
+        <rect x="30" y="30" width="7" height="9" rx="1" stroke={stroke} strokeWidth="1.3" />
+        <path d="M18 14h2M28 14h2M18 34h2M28 34h2M14 24h6M28 24h6" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  if (type === 'housekeeping') {
+    return (
+      <svg viewBox="0 0 48 48" fill="none" className="mx-auto size-12" aria-hidden="true">
+        <path d="M11 22h14l-2 14H13l-2-14Z" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M13 22c0-3 2.2-5 5-5s5 2 5 5M33 10v20M28 30h10l2 8H26l2-8Z" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 48 48" fill="none" className="mx-auto size-12" aria-hidden="true">
+      <path d="M9 12h12l3 4h15v20H9V12Z" stroke={stroke} strokeWidth="1.5" strokeLinejoin="round" />
+      <circle cx="29" cy="23" r="3" stroke={stroke} strokeWidth="1.4" />
+      <path d="M24 32c0-2.5 2.2-4 5-4s5 1.5 5 4M14 21h4v4h-4zM14 28h4v4h-4z" stroke={stroke} strokeWidth="1.3" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
 function Breadcrumbs({ items, navigate }) {
   return (
     <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-slate-600">
@@ -146,6 +207,33 @@ export function SeoLandingView({ page, navigate, openDemo }) {
               {page.comparisonTable.note && (
                 <p className="mt-4 text-center text-sm text-slate-600">{page.comparisonTable.note}</p>
               )}
+            </div>
+          )}
+
+          {page.keyPmsFeatures && (
+            <div className="mt-14 border-t border-slate-200 pt-12">
+              <h2 className="text-center text-xl font-bold tracking-[0.06em] text-slate-900 uppercase sm:text-2xl">
+                Key PMS Features
+              </h2>
+              <div className="mt-10 grid gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+                {page.keyPmsFeatures.map(item => (
+                  <article key={item.line1 + item.line2} className="text-center">
+                    <KeyPmsIcon type={item.icon} />
+                    <p className="mt-3 text-sm leading-6 text-slate-600 sm:text-base">
+                      {item.boldPrefix ? (
+                        <>
+                          <strong className="font-semibold text-slate-900">{item.boldPrefix}</strong> {item.line1}
+                        </>
+                      ) : item.boldFirst ? (
+                        <strong className="font-semibold text-slate-900">{item.line1}</strong>
+                      ) : (
+                        item.line1
+                      )}
+                      <span className="block">{item.line2}</span>
+                    </p>
+                  </article>
+                ))}
+              </div>
             </div>
           )}
 

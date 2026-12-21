@@ -31,6 +31,14 @@ export const SEO_PAGES = {
       'Integrated OTA channel sync and direct booking support',
       'Multi-property controls on Enterprise plans',
     ],
+    keyPmsFeatures: [
+      { icon: 'ai', boldFirst: true, line1: 'AI-Powered', line2: 'Revenue Manager' },
+      { icon: 'pricing', boldFirst: false, line1: 'Dynamic pricing', line2: '& demand forecasting' },
+      { icon: 'gst', boldPrefix: 'GST-compliant', line1: 'billing', line2: '& invoicing' },
+      { icon: 'multiproperty', boldFirst: true, line1: 'Multi-property', line2: '& multi-user support' },
+      { icon: 'housekeeping', boldPrefix: 'Housekeeping', line1: '&', line2: 'maintenance tracking' },
+      { icon: 'inventory', boldFirst: true, line1: 'Inventory &', line2: 'occupancy optimization' },
+    ],
     faqs: [
       [
         'What is a cloud hotel PMS?',

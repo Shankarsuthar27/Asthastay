@@ -751,6 +751,159 @@ function Story() {
   </section>
 }
 
+function PmsCoreIcon({ type }) {
+  const stroke = '#534c43'
+  if (type === 'pms') {
+    return (
+      <svg viewBox="0 0 64 48" fill="none" className="mx-auto h-11 w-14" aria-hidden="true">
+        <rect x="10" y="6" width="44" height="30" rx="2" stroke={stroke} strokeWidth="1.6" />
+        <path d="M5 38h54l-3 4H8l-3-4Z" stroke={stroke} strokeWidth="1.6" strokeLinejoin="round" />
+        <circle cx="22" cy="20" r="5" stroke={stroke} strokeWidth="1.4" />
+        <path d="M31 16h16M31 20h14M31 24h10" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  if (type === 'checkin') {
+    return (
+      <svg viewBox="0 0 96 48" fill="none" className="mx-auto h-12 w-24" aria-hidden="true">
+        <circle cx="16" cy="14" r="4" stroke={stroke} strokeWidth="1.5" />
+        <path d="M10 26c0-3 2.7-5 6-5s6 2 6 5v2H10v-2Z" stroke={stroke} strokeWidth="1.5" />
+        <path d="M6 28h24v12H6V28Z" stroke={stroke} strokeWidth="1.5" />
+        <circle cx="38" cy="17" r="4" stroke={stroke} strokeWidth="1.5" />
+        <path d="M32 39V26c0-2.5 2.5-4.5 6-4.5s6 2 6 4.5v13" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" />
+        <circle cx="62" cy="17" r="4" stroke={stroke} strokeWidth="1.5" />
+        <path d="M56 39V26c0-2.5 2.5-4.5 6-4.5s6 2 6 4.5v13" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" />
+        <path d="M72 38h18M74 38V24a7 7 0 0 1 14 0v14" stroke={stroke} strokeWidth="1.5" />
+        <circle cx="81" cy="15" r="2" stroke={stroke} strokeWidth="1.4" />
+        <circle cx="75" cy="41" r="2" stroke={stroke} strokeWidth="1.4" />
+        <circle cx="87" cy="41" r="2" stroke={stroke} strokeWidth="1.4" />
+      </svg>
+    )
+  }
+  if (type === 'availability') {
+    return (
+      <svg viewBox="0 0 64 52" fill="none" className="mx-auto h-12 w-16" aria-hidden="true">
+        <path d="M10 12v32M10 34h40v10M50 34v10M10 26h10v8M20 28h24a6 6 0 0 1 6 6" stroke={stroke} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="44" cy="16" r="8" stroke={stroke} strokeWidth="1.5" />
+        <path d="M44 12v4l3 2" stroke={stroke} strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 64 48" fill="none" className="mx-auto h-11 w-14" aria-hidden="true">
+      <rect x="8" y="8" width="48" height="32" rx="3" stroke={stroke} strokeWidth="1.6" />
+      <circle cx="18" cy="18" r="2.5" stroke={stroke} strokeWidth="1.4" />
+      <path d="M14 24c0-1.5 1.8-2.5 4-2.5s4 1 4 2.5M26 18h10M26 22h8" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
+      <circle cx="18" cy="30" r="2.5" stroke={stroke} strokeWidth="1.4" />
+      <path d="M14 36c0-1.5 1.8-2.5 4-2.5s4 1 4 2.5M26 30h10M26 34h8" stroke={stroke} strokeWidth="1.4" strokeLinecap="round" />
+      <circle cx="44" cy="19" r="3.5" stroke={stroke} strokeWidth="1.4" />
+      <circle cx="44" cy="31" r="3.5" stroke={stroke} strokeWidth="1.4" />
+      <path d="m42.5 19 1 1 2-2M42.5 31l1 1 2-2" stroke={stroke} strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+const coreEngineItems = [
+  {
+    type: 'pms',
+    title: 'Centralized',
+    bold: 'PMS',
+    mobileTitle: 'PMS',
+    mobileSub: 'Centralized',
+    pos: 'top-8 left-[18%] lg:left-[23%] size-44',
+  },
+  {
+    type: 'checkin',
+    title: 'Fast',
+    bold: 'check-in/check-out',
+    mobileTitle: 'Fast',
+    mobileSub: 'check-in/check-out',
+    pos: 'top-4 right-[12%] lg:right-[16%] size-56',
+    large: true,
+  },
+  {
+    type: 'availability',
+    title: 'Real-time',
+    bold: 'room availability',
+    mobileTitle: 'Real-time',
+    mobileSub: 'room availability',
+    pos: 'bottom-4 left-[18%] lg:left-[22%] size-48',
+  },
+  {
+    type: 'profiles',
+    title: 'Guest profiles',
+    bold: 'and stay history',
+    mobileTitle: 'Guest profiles',
+    mobileSub: 'and stay history',
+    pos: 'bottom-8 right-[16%] lg:right-[21%] size-44',
+  },
+]
+
+function PmsCoreEngine() {
+  const reduced = useReducedMotion()
+  return (
+    <section aria-labelledby="pms-core-heading" className="overflow-hidden bg-white py-14 sm:py-20">
+      <div className="wrap text-center">
+        <Reveal>
+          <p className="text-base font-bold tracking-[0.06em] text-slate-900 uppercase sm:text-xl">
+            Property Management System (PMS)
+          </p>
+        </Reveal>
+
+        <div className="mt-6 md:hidden">
+          <h2 id="pms-core-heading" className="text-xl font-normal tracking-tight text-slate-800">
+            The Core Engine of Hotel Operations
+          </h2>
+          <div className="mt-6 grid gap-4">
+            {coreEngineItems.map((item, i) => (
+              <Reveal key={item.type} delay={i * 0.06}>
+                <article className="rounded-2xl bg-[#f1ebe3] px-5 py-6 text-center shadow-xs">
+                  <PmsCoreIcon type={item.type} />
+                  <h3 className="mt-3 text-lg font-extrabold text-slate-900">{item.mobileTitle}</h3>
+                  <p className="mt-0.5 text-sm text-slate-600">{item.mobileSub}</p>
+                </article>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+
+        <div className="relative mx-auto mt-10 hidden h-[520px] max-w-[960px] items-center justify-center md:flex">
+          <div aria-hidden="true" className="absolute inset-x-0 top-0 bottom-0 rounded-t-[500px] bg-[#f3ede5]" />
+          <div aria-hidden="true" className="absolute inset-x-[15%] top-16 bottom-0 rounded-t-[400px] bg-[#e5d9cb]" />
+
+          <Reveal className="relative z-10 max-w-md px-6">
+            <h2 className="text-xl font-bold tracking-tight text-slate-900 lg:text-2xl">
+              The Core Engine of Hotel Operations
+            </h2>
+          </Reveal>
+
+          {coreEngineItems.map((item, i) => (
+            <motion.article
+              key={item.type}
+              initial={reduced ? false : { opacity: 0, scale: 0.9, y: 16 }}
+              whileInView={{ opacity: 1, scale: 1, y: 0 }}
+              whileHover={reduced ? undefined : { y: -5, scale: 1.03 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={reduced ? { duration: 0 } : { duration: 0.5, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className={`absolute z-20 flex flex-col items-center justify-center rounded-full bg-white p-4 text-center shadow-[0_14px_34px_-12px_rgba(39,37,33,0.22)] ring-8 ring-white/55 ${item.pos}`}
+            >
+              <PmsCoreIcon type={item.type} />
+              <p className="mt-2 text-xs leading-snug text-slate-600 sm:text-sm">
+                <span className={item.large ? 'block font-bold text-slate-900' : 'block'}>
+                  {item.title}
+                </span>
+                <span className={item.large ? 'block text-slate-600' : 'block font-bold text-slate-900'}>
+                  {item.bold}
+                </span>
+              </p>
+            </motion.article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
 function Showcase({ open }) {
   const [index, setIndex] = useState(0)
   const reduced = useReducedMotion()
@@ -1240,6 +1393,7 @@ export default function App() {
         <>
           <Hero open={open} />
           <Story />
+          <PmsCoreEngine />
           <section id="modules" className="copper-band">
             <div className="wrap section">
               <Reveal><SectionHeading tag="Cloud PMS · Built for hospitality" title="Powerful Hotel PMS Software for Modern Hotels" copy="Manage reservations, guest stays, channel inventory, and daily hotel operations from one cloud-based platform." /></Reveal>
@@ -1396,6 +1550,26 @@ export default function App() {
       <Contact open={open} />
     </main>
     <Footer navigate={navigate} />
+    <motion.button
+      type="button"
+      aria-label="Book Free Demo"
+      onClick={() => {
+        trackEvent('demo_cta_click', { location: 'floating_button' })
+        open('demo', 'Floating CTA')
+      }}
+      initial={{ opacity: 0, scale: 0.9, y: 12 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      whileHover={{ scale: 1.05, y: -2 }}
+      whileTap={{ scale: 0.96 }}
+      transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed right-3 bottom-3 z-[9990] rounded-xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#f6cd96] sm:right-6 sm:bottom-6"
+    >
+      <img
+        src={imageUrl('book-free-demo-btn.png')}
+        alt="Book Free Demo"
+        className="block h-auto w-[128px] drop-shadow-[0_10px_22px_rgba(0,0,0,0.35)] sm:w-[162px]"
+      />
+    </motion.button>
     {overlay && <SiteDialog overlay={overlay} close={() => setOverlay(null)} />}
   </>
 }
