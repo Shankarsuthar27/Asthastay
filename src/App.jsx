@@ -937,8 +937,8 @@ function Showcase() {
         </Reveal>
       </div>
 
-      <div role="region" aria-label="PMS product preview" aria-roledescription="carousel" tabIndex={0} onKeyDown={handleKeyDown} className="mt-9 overflow-hidden rounded-[24px] border border-white/80 bg-white shadow-[0_28px_80px_-42px_rgba(54,39,26,.36)] outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:mt-12 sm:rounded-[30px]">
-        <div className="grid">
+      <div role="region" aria-label="PMS product preview" aria-roledescription="carousel" tabIndex={0} onKeyDown={handleKeyDown} className="mt-9 overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-[0_24px_64px_-36px_rgba(54,39,26,.32)] outline-none focus-visible:ring-2 focus-visible:ring-blue-600 sm:mt-12 sm:rounded-3xl">
+        <div className="grid aspect-[16/8] w-full items-center bg-white">
           <AnimatePresence initial={false} mode="sync">
             <motion.div
               key={view.file}
@@ -948,26 +948,29 @@ function Showcase() {
               transition={{ duration: reduced ? 0 : .35, ease: [.22, 1, .36, 1] }}
               aria-live="polite"
               aria-label={`Slide ${index + 1} of ${views.length}: ${view.name}`}
-              className="col-start-1 row-start-1 min-w-0"
+              className="col-start-1 row-start-1 flex h-full w-full min-w-0 items-center justify-center"
             >
               <Screenshot view={view} />
             </motion.div>
           </AnimatePresence>
         </div>
-        {views.length > 1 && <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-5 py-4 sm:px-7">
-          <div className="flex items-center gap-2" aria-label="Choose a product slide">
-            {views.map((item, i) => <button
-              type="button"
-              key={item.file}
-              aria-label={`Show ${item.name}`}
-              aria-current={index === i ? 'true' : undefined}
-              onClick={() => setIndex(i)}
-              className={`h-2.5 rounded-full transition-all duration-300 ${index === i ? 'w-8 bg-blue-600' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}`}
-            />)}
+        {views.length > 1 && <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-5 py-3.5 sm:px-6 sm:py-4">
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2" aria-label="Choose a product slide">
+              {views.map((item, i) => <button
+                type="button"
+                key={item.file}
+                aria-label={`Show ${item.name}`}
+                aria-current={index === i ? 'true' : undefined}
+                onClick={() => setIndex(i)}
+                className={`h-2.5 rounded-full transition-all duration-300 ${index === i ? 'w-8 bg-blue-600' : 'w-2.5 bg-slate-300 hover:bg-slate-400'}`}
+              />)}
+            </div>
+            <span className="hidden text-xs font-semibold text-slate-600 sm:inline">{view.name}</span>
           </div>
           <div className="flex items-center gap-2">
-            <button type="button" aria-label="Previous product slide" onClick={() => changeSlide(-1)} className="grid size-10 place-items-center rounded-full border border-slate-200 text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"><ChevronLeft size={19} /></button>
-            <button type="button" aria-label="Next product slide" onClick={() => changeSlide(1)} className="grid size-10 place-items-center rounded-full bg-slate-900 text-white transition-colors hover:bg-blue-700"><ChevronRight size={19} /></button>
+            <button type="button" aria-label="Previous product slide" onClick={() => changeSlide(-1)} className="grid size-9 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"><ChevronLeft size={18} /></button>
+            <button type="button" aria-label="Next product slide" onClick={() => changeSlide(1)} className="grid size-9 place-items-center rounded-full bg-slate-900 text-white transition-colors hover:bg-blue-700"><ChevronRight size={18} /></button>
           </div>
         </div>}
       </div>
