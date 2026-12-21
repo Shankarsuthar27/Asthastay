@@ -165,12 +165,24 @@
     .header_sec .brand-logo { filter: none; }
     .header-collapse {
       color: #fff;
-      background: #111;
+      background: rgba(17, 17, 17, 0.96);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
     }
-    .header-collapse.is-open { max-height: calc(100dvh - 52px); }
+    .header-collapse.is-open {
+      max-height: calc(100dvh - 84px);
+      padding-top: 8px;
+      padding-bottom: 16px;
+    }
     .header-link.active, .header-link:hover, .header-dropdown-link:hover { color: #f0c4aa; }
-    .header-dropdown { color: #fff; background: #24231f; }
-    .header-dropdown-link:hover { background: #34312c; }
+    .header-dropdown {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.06);
+      border-color: rgba(255, 255, 255, 0.12);
+      margin-block: 4px 8px;
+    }
+    .header-dropdown-link { min-height: 40px; }
+    .header-dropdown-link:hover { background: rgba(255, 255, 255, 0.1); }
   }
   @media (width >= 992px) {
     .header-container { max-width: 960px; }

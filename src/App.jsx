@@ -415,7 +415,7 @@ function Header({ currentPath, navigate }) {
       }
     : isSmallMobile
       ? {
-          backgroundColor: 'rgba(17, 17, 17, 0.58)',
+          backgroundColor: menu ? 'rgba(17, 17, 17, 0.96)' : 'rgba(17, 17, 17, 0.58)',
           backdropFilter: 'blur(14px) saturate(140%)',
           WebkitBackdropFilter: 'blur(14px) saturate(140%)',
         }
