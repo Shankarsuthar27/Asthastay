@@ -842,7 +842,7 @@ const coreEngineItems = [
 function PmsCoreEngine() {
   const reduced = useReducedMotion()
   return (
-    <section aria-labelledby="pms-core-heading" className="overflow-hidden bg-white py-14 sm:py-20">
+    <section aria-labelledby="pms-core-heading" className="overflow-hidden bg-white pt-14 pb-14 sm:pt-20 md:pb-0">
       <div className="wrap text-center">
         <Reveal>
           <p className="text-base font-bold tracking-[0.06em] text-slate-900 uppercase sm:text-xl">
@@ -1393,7 +1393,6 @@ export default function App() {
         <>
           <Hero open={open} />
           <Story />
-          <PmsCoreEngine />
           <section id="modules" className="copper-band">
             <div className="wrap section">
               <Reveal><SectionHeading tag="Cloud PMS · Built for hospitality" title="Powerful Hotel PMS Software for Modern Hotels" copy="Manage reservations, guest stays, channel inventory, and daily hotel operations from one cloud-based platform." /></Reveal>
@@ -1456,6 +1455,7 @@ export default function App() {
               </Reveal>
             </div>
           </section>
+          <PmsCoreEngine />
           <section id="faq" className="section bg-white">
             <div className="wrap">
               <Reveal><SectionHeading tag="Frequently asked questions" title="Hotel Management Software – FAQs" copy="What to know before moving to a cloud-based property management system." /></Reveal>
