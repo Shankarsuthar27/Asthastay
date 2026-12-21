@@ -31,7 +31,9 @@ const productLinks = [
 ]
 const views = [
   { name: 'Front Desk & Reservations', label: 'PMS Dashboard', icon: LayoutDashboard, file: 'pms-dashboard.png', width: 1902, height: 870 },
-  { name: 'Live Room Matrix & Housekeeping', label: 'Live Room Matrix', icon: BedDouble, file: 'room-view.png', width: 1912, height: 853 },
+  { name: 'Calendar Tape Chart', label: 'Calendar View', icon: LayoutDashboard, file: 'pms-calendar-view.jpg', width: 1920, height: 900 },
+  { name: 'Housekeeping Room View', label: 'Housekeeping Room View', icon: BedDouble, file: 'pms-housekeeping-view.png', width: 1920, height: 900 },
+  { name: 'Financial & Manager Reports', label: 'Reports Directory', icon: LayoutDashboard, file: 'pms-reports.png', width: 1920, height: 900 },
 ]
 const metrics = [
   ['Cloud PMS', 'Browser-based access'],
@@ -904,7 +906,7 @@ function PmsCoreEngine() {
   )
 }
 
-function Showcase({ open }) {
+function Showcase() {
   const [index, setIndex] = useState(0)
   const reduced = useReducedMotion()
   const view = views[index]
@@ -930,7 +932,7 @@ function Showcase({ open }) {
         <Reveal delay={.08} className="pb-1">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#dfd2c2] bg-white/80 px-4 py-2 text-sm font-semibold text-[#79421f]">
             <span className="size-2 rounded-full bg-blue-600" />
-            02 product previews
+            {String(views.length).padStart(2, '0')} product {views.length === 1 ? 'preview' : 'previews'}
           </span>
         </Reveal>
       </div>
@@ -948,13 +950,11 @@ function Showcase({ open }) {
               aria-label={`Slide ${index + 1} of ${views.length}: ${view.name}`}
               className="col-start-1 row-start-1 min-w-0"
             >
-              <button type="button" onClick={() => open('zoom', view)} aria-label={`Open ${view.label} screenshot full screen`} className="block w-full cursor-zoom-in text-left focus-visible:-outline-offset-4">
-                <Screenshot view={view} />
-              </button>
+              <Screenshot view={view} />
             </motion.div>
           </AnimatePresence>
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-5 py-4 sm:px-7">
+        {views.length > 1 && <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-200 px-5 py-4 sm:px-7">
           <div className="flex items-center gap-2" aria-label="Choose a product slide">
             {views.map((item, i) => <button
               type="button"
@@ -969,7 +969,7 @@ function Showcase({ open }) {
             <button type="button" aria-label="Previous product slide" onClick={() => changeSlide(-1)} className="grid size-10 place-items-center rounded-full border border-slate-200 text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700"><ChevronLeft size={19} /></button>
             <button type="button" aria-label="Next product slide" onClick={() => changeSlide(1)} className="grid size-10 place-items-center rounded-full bg-slate-900 text-white transition-colors hover:bg-blue-700"><ChevronRight size={19} /></button>
           </div>
-        </div>
+        </div>}
       </div>
     </div>
   </section>
@@ -1407,7 +1407,7 @@ export default function App() {
               </Reveal>
             </div>
           </section>
-          <Showcase open={open} />
+          <Showcase />
           <section id="tech" className="section border-y border-slate-200 bg-[#f4f1ec]">
             <div className="wrap">
               <Reveal><SectionHeading tag="Under the hood" title="Secure Cloud-Based Hotel PMS Technology" copy="A cloud platform designed for everyday hotel operations." /></Reveal>
