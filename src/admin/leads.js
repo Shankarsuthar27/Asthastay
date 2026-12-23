@@ -1,7 +1,7 @@
 export const statuses = ['New', 'Contacted', 'Demo Scheduled', 'Follow-Up', 'Converted', 'Lost']
 export const types = ['Hotel', 'Resort', 'Boutique', 'Homestay', 'Chain']
 export const sources = ['Website', 'Meta Ads', 'WhatsApp', 'Referral', 'Phone']
-export const reps = ['Unassigned', 'Priya Sharma', 'Arjun Singh', 'Neha Patel', 'Vikram Rao']
+export const reps = ['Unassigned']
 export const sizes = ['1–15 Rooms', '16–40 Rooms', '41–100 Rooms', '100+ Rooms']
 export const ranges = { 'All Time': 0, Today: 1, 'Last 7 Days': 7, 'Last 30 Days': 30 }
 export const day = 86400000

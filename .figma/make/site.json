@@ -15,6 +15,9 @@
     "title": "Hotel Management Software in India | Asthastay",
     "description": "All-in-one cloud hotel PMS for Indian hotels, resorts and homestays. Book a free demo."
   },
+  "analytics": {
+    "googleAnalyticsId": "G-M171KK0MRT"
+  },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false

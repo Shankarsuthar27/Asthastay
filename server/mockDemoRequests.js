@@ -306,7 +306,7 @@ export function mockDemoRequests(now = Date.now()) {
       if (status === 'Follow-Up')
         notes.push({
           id: 'n2',
-          author: reps[rep],
+          author: reps[rep] || 'Admin',
           text: 'Shared pricing. Call back after 4 PM.',
           createdAt: updatedAt,
         })
@@ -326,7 +326,7 @@ export function mockDemoRequests(now = Date.now()) {
         phone: '+91 00000 ' + (10001 + i),
         email: contactName.split(' ')[0].toLowerCase() + '@' + city.toLowerCase() + '.example',
         source: sources[source],
-        assignedTo: reps[rep],
+        assignedTo: reps[rep] || reps[0],
         currentSystem: ['Excel / Manual Register', 'Desktop PMS', 'Paper register'][i % 3],
         preferredDate: dateKey(time),
         preferredSlot: clock(time) + ' - ' + clock(time + 3600000),
