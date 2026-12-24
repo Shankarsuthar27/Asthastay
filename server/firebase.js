@@ -10,6 +10,22 @@ export function isPreview(env, store) {
   return Boolean(store) && !Object.keys(env).some((key) => key.startsWith('FIREBASE_'))
 }
 
+function parseServiceAccount(raw) {
+  let text = String(raw || '').trim()
+  if ((text.startsWith("'") && text.endsWith("'")) || (text.startsWith('"') && text.endsWith('"'))) {
+    text = text.slice(1, -1).trim()
+  }
+  try {
+    const parsed = JSON.parse(text)
+    if (typeof parsed.private_key === 'string') {
+      parsed.private_key = parsed.private_key.replace(/\\n/g, '\n')
+    }
+    return parsed
+  } catch {
+    fail(503, 'FIREBASE_SERVICE_ACCOUNT_JSON is not valid JSON.')
+  }
+}
+
 export function firebaseServices(env) {
   const projectId = env.FIREBASE_PROJECT_ID?.trim()
   const apiKey = env.FIREBASE_WEB_API_KEY?.trim()
@@ -29,7 +45,10 @@ export function firebaseServices(env) {
   let app = getApps().find((item) => item.name === name)
   if (!app) {
     const json = env.FIREBASE_SERVICE_ACCOUNT_JSON
-    const credential = json ? cert(JSON.parse(json)) : applicationDefault()
+    if (env.VERCEL && !json && !env.GOOGLE_APPLICATION_CREDENTIALS) {
+      fail(503, 'FIREBASE_SERVICE_ACCOUNT_JSON is not configured on Vercel.')
+    }
+    const credential = json ? cert(parseServiceAccount(json)) : applicationDefault()
     app = initializeApp({ projectId, credential }, name)
   }
 
