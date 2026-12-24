@@ -58,9 +58,22 @@ export function adminHandler(env, previewStore) {
       const result = await demoRequestsService(preview ? previewStore : firebase.store, action, input)
       res.end(JSON.stringify(result))
     } catch (error) {
-      res.statusCode = error.status || 500
-      if (res.statusCode === 401 || res.statusCode === 403) cookie('', 0)
-      res.end(JSON.stringify({ error: error.status ? error.message : 'Admin service unavailable. Try again.' }))
+      if (!error.status) console.error('[api/admin]', error)
+      const status =
+        error.status ||
+        (error.code === 5 || error.code === 7 || error.code?.startsWith?.('auth/') ? 503 : 500)
+      const message = error.status
+        ? error.message
+        : error.code === 5
+          ? 'Firestore (default) database not found. Create it in Firebase Console.'
+          : error.code === 7
+            ? 'Firestore permission denied for the configured service account.'
+            : error.code?.startsWith?.('auth/')
+              ? `Firebase Auth error (${error.code}).`
+              : 'Admin service unavailable. Try again.'
+      res.statusCode = status
+      if (status === 401 || status === 403) cookie('', 0)
+      res.end(JSON.stringify({ error: message }))
     }
   }
 }

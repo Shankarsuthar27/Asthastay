@@ -15,8 +15,17 @@ export function demoHandler(env, previewStore) {
       res.statusCode = 201
       res.end(JSON.stringify({ received: true }))
     } catch (error) {
-      res.statusCode = error.status || 500
-      res.end(JSON.stringify({ error: error.status ? error.message : 'Unable to save the request.' }))
+      if (!error.status) console.error('[api/demo-requests]', error)
+      const status = error.status || (error.code === 5 || error.code === 7 ? 503 : 500)
+      const message = error.status
+        ? error.message
+        : error.code === 5
+          ? 'Firestore (default) database not found. Create it in Firebase Console.'
+          : error.code === 7
+            ? 'Firestore permission denied for the configured service account.'
+            : 'Unable to save the request.'
+      res.statusCode = status
+      res.end(JSON.stringify({ error: message }))
     }
   }
 }
