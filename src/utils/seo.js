@@ -1,4 +1,4 @@
-export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://asthastay.com').replace(/\/+$/, '')
+export const SITE_URL = (import.meta.env.VITE_SITE_URL || 'https://asthastay.in').replace(/\/+$/, '')
 
 export const HOME_META = {
   path: '/',

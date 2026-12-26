@@ -884,7 +884,7 @@ function figmaDependencyInstallReload(): Plugin {
 
 /** Generates dynamic sitemap.xml from src/data/routes.json for dev and production builds. */
 function asthastaySitemapPlugin(): Plugin {
-  const siteUrl = (process.env.VITE_SITE_URL || 'https://asthastay.com').replace(/\/+$/, '')
+  const siteUrl = (process.env.VITE_SITE_URL || 'https://asthastay.in').replace(/\/+$/, '')
   const lastmod = new Date().toISOString().split('T')[0]
   const buildXml = () => {
     const urls = seoRoutes
