@@ -1511,6 +1511,50 @@ export default function App() {
               </div>
             </div>
           </section>
+          <section id="free-trial" className="section border-t border-slate-200 bg-white">
+            <div className="wrap">
+              <Reveal>
+                <div className="rounded-3xl border border-[#e4ddd4] bg-[#f7f4ef] p-7 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+                  <div className="max-w-2xl">
+                    <p className="eyebrow"><span className="size-1.5 rounded-full bg-blue-600" />15-Day Free Trial</p>
+                    <h2 className="mt-3 text-3xl leading-[1.1] font-extrabold tracking-[-.04em] text-slate-900 sm:text-[42px]">
+                      Free Hotel Software
+                    </h2>
+                    <p className="mt-4 text-base leading-7 text-slate-600">
+                      Start with a <strong>15-day free trial</strong> of Asthastay Cloud PMS. Test reservations, front desk check-ins, live room status, GST billing, and OTA sync from any browser before choosing a paid plan.
+                    </p>
+                    <ul className="mt-5 grid gap-2.5 sm:grid-cols-2">
+                      {[
+                        '15-day free trial with full core PMS access',
+                        'No desktop software or local server required',
+                        'GST-compliant invoices & split guest folios',
+                        'Guided onboarding for your front desk team',
+                      ].map(item => (
+                        <li key={item} className="flex items-start gap-2 text-sm text-slate-700">
+                          <Check size={17} className="mt-0.5 shrink-0 text-blue-700" aria-hidden="true" />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="mt-7 flex shrink-0 flex-col gap-3 sm:flex-row lg:mt-0 lg:flex-col">
+                    <Button
+                      variant="primary"
+                      onClick={() => {
+                        trackEvent('free_trial_cta_click', { location: 'free_trial_section' })
+                        open('demo', '15-Day Free Trial')
+                      }}
+                    >
+                      Start 15-Day Free Trial <ArrowRight size={16} />
+                    </Button>
+                    <Button href="#pricing" variant="secondary">
+                      Compare Plans
+                    </Button>
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </section>
           <Pricing open={open} />
           <section id="integrations" className="section bg-[#efeeeb]">
             <div className="wrap text-center">
