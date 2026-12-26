@@ -220,7 +220,7 @@ export const SEO_PAGES = {
     eyebrow: 'Room Status & Housekeeping',
     h1: 'Hotel Housekeeping & Room Management',
     lead: 'Coordinate front desk and housekeeping teams with a live room matrix that shows occupancy, turnover status, and room readiness in real time.',
-    image: 'room-view.png',
+    image: 'pms-housekeeping-view.png',
     imageAlt: 'Asthastay Live Room Matrix showing room status and housekeeping coordination',
     highlights: [
       {
