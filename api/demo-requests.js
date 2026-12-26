@@ -1,3 +1,4 @@
+import { applyCors } from '../server/cors.js'
 import { firebaseServices, isPreview } from '../server/firebase.js'
 import { websiteLead } from '../server/demoRequestsService.js'
 import { readBody } from '../server/readBody.js'
@@ -6,6 +7,7 @@ import { readBody } from '../server/readBody.js'
 export function demoHandler(env, previewStore) {
   const preview = isPreview(env, previewStore)
   return async (req, res) => {
+    if (applyCors(req, res)) return
     res.setHeader('Content-Type', 'application/json')
     res.setHeader('Cache-Control', 'no-store')
     try {

@@ -1,14 +1,32 @@
 import { useEffect, useRef } from 'react'
 import { ChevronDown, Eye, Mail, MessageCircle, Phone, Trash2, UserRound, X } from 'lucide-react'
+import { getApiBase } from '../utils/apiBase'
 import { invite, phoneDigits, reps, statuses } from './leads'
 
+const TOKEN_STORAGE_KEY = 'asthastay_admin_token'
+
 export async function request(action, data = {}) {
-  const response = await fetch('/api/admin', {
+  const apiBase = getApiBase()
+  const headers = { 'Content-Type': 'application/json' }
+  const storedToken = typeof sessionStorage !== 'undefined' ? sessionStorage.getItem(TOKEN_STORAGE_KEY) : ''
+  if (storedToken) headers.Authorization = `Bearer ${storedToken}`
+
+  const response = await fetch(`${apiBase}/api/admin`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers,
+    credentials: apiBase ? 'include' : 'same-origin',
     body: JSON.stringify({ action, ...data }),
   })
   const result = await response.json().catch(() => ({ error: 'Admin API unavailable.' }))
+  if (action === 'logout' || response.status === 401 || response.status === 403) {
+    try {
+      sessionStorage.removeItem(TOKEN_STORAGE_KEY)
+    } catch {}
+  } else if (action === 'login' && result.sessionToken) {
+    try {
+      sessionStorage.setItem(TOKEN_STORAGE_KEY, result.sessionToken)
+    } catch {}
+  }
   if (!response.ok || result.error) throw Object.assign(new Error(result.error), { status: response.status })
   return result
 }

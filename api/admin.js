@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto'
+import { applyCors, isAllowedOrigin } from '../server/cors.js'
 import { demoRequestsService, fail } from '../server/demoRequestsService.js'
 import { firebaseServices, isPreview, sessionSeconds } from '../server/firebase.js'
 import { readBody } from '../server/readBody.js'
@@ -10,6 +11,8 @@ export function adminHandler(env, previewStore) {
   const preview = isPreview(env, previewStore)
   const sessions = new Map()
   return async (req, res) => {
+    if (applyCors(req, res, { allowCredentials: true })) return
+    const crossOrigin = isAllowedOrigin(req.headers.origin)
     res.setHeader('Content-Type', 'application/json')
     res.setHeader('Cache-Control', 'private, no-store')
     const cookie = (token, age) =>
@@ -18,16 +21,21 @@ export function adminHandler(env, previewStore) {
         cookieName +
           '=' +
           token +
-          '; Path=/api; HttpOnly; SameSite=Strict; Max-Age=' +
-          age +
-          (preview ? '' : '; Secure'),
+          '; Path=/api; HttpOnly; ' +
+          (crossOrigin ? 'SameSite=None; Secure' : 'SameSite=Strict' + (preview ? '' : '; Secure')) +
+          '; Max-Age=' +
+          age,
       )
     try {
       const { action, ...input } = await readBody(req)
-      let token = req.headers.cookie
-        ?.split(/;\s*/)
-        .find((s) => s.startsWith(cookieName + '='))
-        ?.slice(cookieName.length + 1)
+      const bearer = req.headers.authorization?.startsWith('Bearer ')
+        ? req.headers.authorization.slice(7).trim()
+        : ''
+      let token =
+        req.headers.cookie
+          ?.split(/;\s*/)
+          .find((s) => s.startsWith(cookieName + '='))
+          ?.slice(cookieName.length + 1) || bearer
       if (action === 'logout') {
         cookie('', 0)
         if (preview) sessions.delete(token)
@@ -35,6 +43,7 @@ export function adminHandler(env, previewStore) {
       }
       const firebase = preview ? null : firebaseServices(env)
       let email
+      let sessionToken
       if (preview) {
         for (const [id, expires] of sessions) if (expires <= Date.now()) sessions.delete(id)
         if (action === 'login') {
@@ -48,12 +57,20 @@ export function adminHandler(env, previewStore) {
       } else if (action === 'login') {
         const login = await firebase.login(input)
         email = login.email
+        if (crossOrigin) sessionToken = login.token
         cookie(login.token, sessionSeconds)
       } else if (token) {
         email = await firebase.session(token)
       }
       if (action === 'session' || action === 'login')
-        return res.end(JSON.stringify({ email, preview, sampleLogin: preview ? sampleLogin : undefined }))
+        return res.end(
+          JSON.stringify({
+            email,
+            preview,
+            sampleLogin: preview ? sampleLogin : undefined,
+            ...(sessionToken ? { sessionToken } : {}),
+          }),
+        )
       if (!email) fail(401, 'Please sign in again.')
       const result = await demoRequestsService(preview ? previewStore : firebase.store, action, input)
       res.end(JSON.stringify(result))

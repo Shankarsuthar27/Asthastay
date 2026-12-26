@@ -8,6 +8,7 @@ import {
 import { SEO_PAGES } from './data/seoPages'
 import { BLOG_POST_MAP } from './data/blogPosts'
 import { HOME_META, SITE_URL, applyPageMeta, buildBreadcrumbSchema, trackEvent } from './utils/seo'
+import { getApiBase } from './utils/apiBase'
 import { BlogIndexView, BlogPostView, SeoLandingView } from './components/SeoViews'
 
 const brand = 'Asthastay'
@@ -1071,7 +1072,7 @@ function DemoFields() {
 }
 
 async function postLeadForm(payload) {
-  const endpoint = '/api/demo-requests'
+  const endpoint = `${getApiBase()}/api/demo-requests`
   const options = {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
