@@ -54,7 +54,22 @@ function createLead(input, now, website = false) {
 }
 
 // Public inputs cannot set status, notes, ownership, IDs or timestamps.
-export function websiteLead({ name, hotel, rooms, phone, email, message, plan }) {
+export function websiteLead({
+  name,
+  hotel,
+  rooms,
+  phone,
+  email,
+  message,
+  plan,
+  country,
+  state,
+  city,
+  propertyType,
+  currentSystem,
+  preferredDate,
+  preferredSlot,
+}) {
   for (const field of [name, hotel, phone, email]) {
     requireValid(typeof field === 'string' && field.trim() && field.length <= 200)
   }
@@ -69,13 +84,22 @@ export function websiteLead({ name, hotel, rooms, phone, email, message, plan })
       phone,
       email,
       message,
-      propertyType: '',
+      city,
+      state,
+      currentSystem,
+      propertyType: types.includes(propertyType) ? propertyType : '',
       source: 'Website',
     },
     new Date().toISOString(),
     true,
   )
-  return { ...lead, interest }
+  return {
+    ...lead,
+    interest,
+    country: clean(country),
+    preferredDate: clean(preferredDate, 40),
+    preferredSlot: clean(preferredSlot, 60),
+  }
 }
 
 function editLead(lead, action, input, now) {

@@ -10,6 +10,7 @@ import { BLOG_POST_MAP } from './data/blogPosts'
 import { HOME_META, SITE_URL, applyPageMeta, buildBreadcrumbSchema, trackEvent } from './utils/seo'
 import { getApiBase } from './utils/apiBase'
 import { BlogIndexView, BlogPostView, SeoLandingView } from './components/SeoViews'
+import DemoForm from './components/DemoForm'
 
 const brand = 'Asthastay'
 const FORM_ENDPOINT = import.meta.env.VITE_FORM_ENDPOINT || ''
@@ -1110,12 +1111,10 @@ function SiteDialog({ overlay, close }) {
   useEffect(() => {
     if (submitted) confirmation.current?.focus()
   }, [submitted])
-  async function submitDemo(event) {
-    event.preventDefault()
+  async function submitDemo(formValues) {
     setSubmitError('')
     setSubmitting(true)
-    const formData = new FormData(event.currentTarget)
-    const payload = { ...Object.fromEntries(formData.entries()), plan: overlay.data || undefined, source: 'demo_modal' }
+    const payload = { ...formValues, plan: overlay.data || undefined, source: 'demo_modal' }
     try {
       await postLeadForm(payload)
       setSubmitted(true)
@@ -1126,7 +1125,7 @@ function SiteDialog({ overlay, close }) {
       setSubmitting(false)
     }
   }
-  return <dialog ref={dialog} aria-labelledby="dialog-title" onCancel={event => { event.preventDefault(); close() }} onClick={event => { if (event.target === event.currentTarget) close() }} className={`fixed inset-0 m-auto max-h-[94dvh] w-[calc(100%-2rem)] overflow-auto rounded-2xl border border-slate-200 bg-white p-0 text-slate-900 shadow-2xl ${isZoom ? 'max-w-[1500px]' : 'max-w-[510px]'}`}>
+  return <dialog ref={dialog} aria-labelledby="dialog-title" onCancel={event => { event.preventDefault(); close() }} onClick={event => { if (event.target === event.currentTarget) close() }} className={`fixed inset-0 m-auto max-h-[94dvh] w-[calc(100%-2rem)] overflow-auto rounded-2xl border border-slate-200 bg-[#fdfbf8] p-0 text-slate-900 shadow-2xl ${isZoom ? 'max-w-[1500px]' : 'max-w-[660px]'}`}>
     <div className={`${isZoom ? 'p-4 sm:p-5' : 'p-5 sm:p-7'}`}>
       <div className="flex items-center justify-between gap-4">
         <h2 id="dialog-title" ref={confirmation} tabIndex={-1} className="text-2xl font-extrabold tracking-tight">{heading}</h2>
@@ -1143,11 +1142,7 @@ function SiteDialog({ overlay, close }) {
         <Button className="mt-5" onClick={close}>Done</Button>
       </> : <>
         <p className="mt-2 text-sm leading-6 text-slate-600">{overlay.data ? `Interested in ${overlay.data}? ` : ''}Tell us a little about your property.</p>
-        <form className="mt-5 grid gap-3" onSubmit={submitDemo}>
-          <DemoFields />
-          {submitError && <p role="alert" className="text-sm text-red-700">{submitError}</p>}
-          <button type="submit" disabled={submitting} className="btn primary mt-2 w-full disabled:opacity-60">{submitting ? 'Submitting...' : 'Request a Demo'} <ArrowRight size={17} /></button>
-        </form>
+        <DemoForm onSubmit={submitDemo} submitting={submitting} submitError={submitError} />
       </>}
     </div>
   </dialog>
@@ -1218,11 +1213,10 @@ function Contact({ open }) {
   const [submitError, setSubmitError] = useState('')
   const confirmation = useRef(null)
   useEffect(() => { if (submitted) confirmation.current?.focus() }, [submitted])
-  async function handleContactSubmit(event) {
-    event.preventDefault()
+  async function handleContactSubmit(formValues) {
     setSubmitError('')
     setSubmitting(true)
-    const payload = { ...Object.fromEntries(new FormData(event.currentTarget).entries()), source: 'contact_section' }
+    const payload = { ...formValues, source: 'contact_section' }
     try {
       await postLeadForm(payload)
       setSubmitted(true)
@@ -1251,17 +1245,12 @@ function Contact({ open }) {
         }}>Schedule a Live Demo <ArrowRight size={16} /></Button>
       </Reveal>
       <Reveal delay={.1}>
-      <div className="contact-card rounded-xl p-5 transition-shadow duration-200 hover:shadow-xl sm:p-8">
+      <div className="contact-card rounded-2xl bg-[#fdfbf8] p-5 transition-shadow duration-200 hover:shadow-xl sm:p-8">
         <h3 className="text-xl font-bold">Send us a message</h3>
         {submitted ? <div ref={confirmation} tabIndex={-1} className="mt-5">
           <p className="leading-7 text-slate-600">Thank you! Your message has been sent and our team will respond shortly.</p>
           <Button variant="secondary" onClick={() => setSubmitted(false)} className="mt-4">Fill out another form</Button>
-        </div> : <form className="mt-5 grid gap-3 sm:grid-cols-2" onSubmit={handleContactSubmit}>
-          <DemoFields />
-          <label className="grid gap-1.5 text-sm font-semibold sm:col-span-2">Message (optional)<textarea name="message" maxLength={2000} rows={3} className="field py-2" placeholder="What would you like to see in a demo?" /></label>
-          {submitError && <p role="alert" className="text-sm text-red-700 sm:col-span-2">{submitError}</p>}
-          <button type="submit" disabled={submitting} className="btn primary mt-1 justify-self-start sm:col-span-2 disabled:opacity-60">{submitting ? 'Sending...' : 'Send Message'} <ArrowRight size={16} /></button>
-        </form>}
+        </div> : <DemoForm onSubmit={handleContactSubmit} submitting={submitting} submitError={submitError} />}
       </div>
       </Reveal>
     </div>
